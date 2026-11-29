@@ -1,8 +1,8 @@
 import Foundation
 import SystemConfiguration
 
-/// Public SystemConfiguration control path. No helper, private API, or
-/// `scutil` subprocess is involved. The connection is confirmed by the
+/// Routes configured Shadowrocket services to the client URL action. Other
+/// services use the public SystemConfiguration control path. The connection is confirmed by the
 /// framework's status callback, never by the Boolean returned by Start/Stop.
 final class SystemVPNConnectionController: VPNConnectionControlling, @unchecked Sendable {
     private let queue = DispatchQueue(label: "StatusTrio.VPNControl")
@@ -12,8 +12,12 @@ final class SystemVPNConnectionController: VPNConnectionControlling, @unchecked 
         self.timeout = timeout
     }
 
-    func setConnected(_ connected: Bool, serviceID: String) async -> VPNConnectionResult {
-        await withCheckedContinuation { continuation in
+    func setConnected(_ connected: Bool, service: VPNServiceReading) async -> VPNConnectionResult {
+        if service.controlProvider == .shadowrocket {
+            return await ShadowrocketVPNConnectionController().setConnected(connected, service: service)
+        }
+        let serviceID = service.serviceID
+        return await withCheckedContinuation { continuation in
             queue.async { [self] in
                 run(connected: connected, serviceID: serviceID, continuation: continuation)
             }

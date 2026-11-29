@@ -7,10 +7,28 @@ struct VPNStatusView: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            PanelSymbolView(source: state.symbol)
+            if let power = state.vpnPower {
+                Button { onSetPower(!power.isOn) } label: {
+                    ZStack {
+                        PanelSymbolView(source: state.symbol)
+                            .opacity(power.isChanging ? 0.25 : 1)
+                        if power.isChanging { ProgressView().controlSize(.small) }
+                    }
+                    .frame(width: 24, height: 24)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
                 .foregroundStyle(state.tint.color(caution: .orange))
-                .frame(width: 24, height: 24)
-                .accessibilityHidden(true)
+                .disabled(!power.canSetPower || power.isChanging)
+                .help(power.isChanging ? power.changingHelp : (power.isOn ? power.turnOffHelp : power.turnOnHelp))
+                .accessibilityLabel(power.isOn ? power.turnOffHelp : power.turnOnHelp)
+                .accessibilityValue(power.isChanging ? power.changingHelp : state.subtitle)
+            } else {
+                PanelSymbolView(source: state.symbol)
+                    .foregroundStyle(state.tint.color(caution: .orange))
+                    .frame(width: 24, height: 24)
+                    .accessibilityHidden(true)
+            }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(state.title)
@@ -32,28 +50,10 @@ struct VPNStatusView: View {
 
             Spacer()
 
-            if let power = state.vpnPower {
-                powerButton(power)
-            }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel(state.accessibilityLabel)
         .accessibilityValue(state.accessibilityValue)
     }
 
-    private func powerButton(_ power: VPNPowerPresentation) -> some View {
-        Button {
-            onSetPower(!power.isOn)
-        } label: {
-            PanelActionGlyph(systemName: "power", size: PanelSummaryActionMetrics.actionSlot)
-        }
-        .buttonStyle(.plain)
-        .foregroundStyle(power.isOn ? Color.accentColor : Color.secondary)
-        .disabled(!power.canSetPower || power.isChanging)
-        .help(power.isChanging
-            ? power.changingHelp
-            : (power.isOn ? power.turnOffHelp : power.turnOnHelp))
-        .accessibilityLabel(power.isOn ? power.turnOffHelp : power.turnOnHelp)
-        .accessibilityValue(power.isChanging ? power.changingHelp : "")
-    }
 }

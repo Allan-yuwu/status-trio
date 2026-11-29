@@ -55,7 +55,7 @@ tunnel that is merely present.
 
 ## Power control (#272)
 
-The summary row now has one power glyph when the system exposes a configured
+The summary row uses its shield as the power button when the system exposes a configured
 System Settings VPN service. The target is the first service in
 `SCNetworkServiceCopyAll` order when disconnected. When any service reports
 connected or connecting, the switch targets that service instead, so turning it
@@ -165,3 +165,24 @@ scutil --proxy
 | `StatusPresentationTests.swift` | Row title and detail for a named tunnel, a bare tunnel, a proxy, both, and a PAC configuration |
 | `PanelPresentationMapperTests.swift` | VPN power presentation on/off, changing, disabled and failure copy |
 | `LocalizationParityTests.swift` | All twelve languages carrying the VPN keys |
+
+## Shadowrocket control in this fork
+
+The VPN reader also recognizes a configured NetworkExtension service whose
+interface subtype is `com.liguangming.Shadowrocket`. The connected state is read
+from the kernel utun control socket owned by Shadowrocket’s packet-tunnel
+extension and intersected with the active tunnel interfaces. This handles the
+case where SystemConfiguration labels its NetworkExtension profile disconnected
+while the packet tunnel is running. Inspection failures disable control.
+
+Click the leading shield to request `shadowrocket://disconnect` or
+`shadowrocket://connect` through the installed application. The control waits
+for the owned active tunnel to reach the requested state, with a bounded timeout.
+The request itself does not change the displayed state. After disconnect, the
+configured service remains available so the grey `shield.slash` can reconnect.
+The application may open Shadowrocket if required to handle its URL action.
+
+Unattributed tunnels and proxy-only configurations retain their monitoring
+behavior. System VPN profiles continue to use the existing framework backend.
+No local proxy configuration, routing rules, subscription, or credentials are
+edited by the control.

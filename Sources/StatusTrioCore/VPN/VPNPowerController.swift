@@ -8,7 +8,7 @@ enum VPNConnectionResult: Equatable, Sendable {
 }
 
 protocol VPNConnectionControlling: AnyObject, Sendable {
-    func setConnected(_ connected: Bool, serviceID: String) async -> VPNConnectionResult
+    func setConnected(_ connected: Bool, service: VPNServiceReading) async -> VPNConnectionResult
 }
 
 enum VPNPowerFailure: Equatable, Sendable {
@@ -53,7 +53,7 @@ final class VPNPowerController: ObservableObject {
 
         failureClearTask?.cancel()
         state = VPNPowerState(isChanging: true)
-        let result = await backend.setConnected(enabled, serviceID: service.serviceID)
+        let result = await backend.setConnected(enabled, service: service)
         state.isChanging = false
 
         switch result {
