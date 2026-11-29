@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "保存済みネットワークを追加";
 "settings.wakeWiFi.empty" = "保存済みネットワークがありません。macOS で一度接続してから更新してください。";
 "settings.wakeWiFi.hotspot" = "予備のテザリング";
+
+"settings.wakeBluetooth.title" = "スリープ解除時にBluetoothデバイスを再接続";
+"settings.wakeBluetooth.description" = "Macのスリープ解除時に、以下で選択したペアリング済みデバイスへの再接続を試みます。";

@@ -19,3 +19,5 @@ Generated from `SettingsSemanticCatalog`. Do not edit by hand.
 | `bluetooth.nearbySelections` | 附近蓝牙设备选择 | `orderedList` | — | nearbyBLEConsent.v1 |
 | `bluetooth.trustedAppleDevices` | 受信任的 Apple 设备 | `orderedList` | — | trustedAppleDeviceMetadata.v1 |
 | `bluetooth.volumeColor` | 蓝牙音量颜色 | `taggedUnion` | — | bluetoothVolumeColor |
+| `bluetooth.wake.devices` | 唤醒时重连的设备 | `set` | — | wakeBluetoothAddresses |
+| `bluetooth.wake.enabled` | 唤醒时重连 | `boolean` | false | wakeBluetoothEnabled |

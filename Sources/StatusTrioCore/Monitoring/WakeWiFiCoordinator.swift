@@ -6,6 +6,7 @@ final class WakeWiFiCoordinator {
     private var subscriptions = Set<AnyCancellable>()
     private var task: Task<Void, Never>?
     private var generation = 0
+    private var resumeHotspotChecksAfter: ContinuousClock.Instant?
     private var sleeping = false
     private var wakeDeadline: ContinuousClock.Instant?
     private var enabled = false
@@ -17,6 +18,15 @@ final class WakeWiFiCoordinator {
 
     func start(settings: SettingsStore, store: SystemStatusStore) {
         let center = NSWorkspace.shared.notificationCenter
+        NotificationCenter.default.publisher(for: PanelWiFiJoinController.manualJoin)
+            .sink { [weak self] _ in
+                guard let self else { return }
+                wakeDeadline = nil
+                resumeHotspotChecksAfter = .now.advanced(by: .seconds(45))
+                cancel()
+                schedule()
+            }
+            .store(in: &subscriptions)
         center.publisher(for: NSWorkspace.willSleepNotification)
             .sink { [weak self] _ in
                 self?.sleeping = true
@@ -28,6 +38,7 @@ final class WakeWiFiCoordinator {
             .sink { [weak self] _ in
                 guard let self else { return }
                 sleeping = false
+                resumeHotspotChecksAfter = nil
                 wakeDeadline = .now.advanced(by: .seconds(45))
                 cancel()
                 schedule()
@@ -79,6 +90,7 @@ final class WakeWiFiCoordinator {
             guard let self else { return }
             defer { if token == generation { task = nil } }
             do {
+                if let resumeHotspotChecksAfter { try await ContinuousClock().sleep(until: resumeHotspotChecksAfter) }
                 if inWakeWindow { try await Task.sleep(for: .seconds(2)) }
                 while !Task.isCancelled {
                     let outcome = try await attempt.run(selection: selection, onWake: inWakeWindow)

@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "إضافة شبكة محفوظة";
 "settings.wakeWiFi.empty" = "لا توجد شبكات محفوظة. اتصل أولاً من macOS ثم حدّث القائمة.";
 "settings.wakeWiFi.hotspot" = "نقطة اتصال الهاتف الاحتياطية";
+
+"settings.wakeBluetooth.title" = "إعادة توصيل أجهزة Bluetooth عند الاستيقاظ";
+"settings.wakeBluetooth.description" = "عند تنبيه Mac، يحاول إعادة توصيل الأجهزة المقترنة المحددة أدناه.";

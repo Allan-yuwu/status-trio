@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "Aggiungi una rete salvata";
 "settings.wakeWiFi.empty" = "Nessuna rete salvata. Connettiti in macOS e aggiorna.";
 "settings.wakeWiFi.hotspot" = "Hotspot del telefono di riserva";
+
+"settings.wakeBluetooth.title" = "Riconnetti i dispositivi Bluetooth al risveglio";
+"settings.wakeBluetooth.description" = "Quando il Mac si riattiva, tenta di riconnettere i dispositivi abbinati selezionati qui sotto.";

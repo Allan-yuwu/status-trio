@@ -135,6 +135,8 @@ struct WiFiNetwork: Identifiable, Equatable, Sendable {
 
 enum WiFiNetworkRowAction: Equatable, Sendable {
     case none
+    case joinSaved
+    case joinOpen
     case openSettings
 }
 
@@ -172,10 +174,13 @@ enum WiFiNetworkPresentation {
         wifiState == .hotspot && network.isConnected ? "personalhotspot" : nil
     }
 
-    /// Status Trio never joins a network itself, so every row other than the
-    /// current connection hands the job to the system Wi-Fi pane.
     static func action(for network: WiFiNetwork) -> WiFiNetworkRowAction {
-        network.isConnected ? .none : .openSettings
+        guard !network.isConnected, !network.ssid.isEmpty else { return .none }
+        switch network.security {
+        case .open, .owe, .oweTransition: return .joinOpen
+        case .unknown: return .openSettings
+        default: return network.isKnown ? .joinSaved : .openSettings
+        }
     }
 
     /// The details row names the action it performs, so its caption and its

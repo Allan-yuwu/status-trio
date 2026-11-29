@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "加入已知網路";
 "settings.wakeWiFi.empty" = "找不到已知網路。請先在系統中連接一次，再重新整理。";
 "settings.wakeWiFi.hotspot" = "備用手機熱點";
+
+"settings.wakeBluetooth.title" = "喚醒時重新連接藍牙裝置";
+"settings.wakeBluetooth.description" = "Mac 喚醒時，自動嘗試連接下方勾選的已配對裝置。";

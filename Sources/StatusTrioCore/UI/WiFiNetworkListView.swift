@@ -4,6 +4,7 @@ struct WiFiNetworkListView: View {
     @Environment(\.statusPanelBoldTextEnabled) private var panelBoldText
     @EnvironmentObject private var localization: Localization
     @Environment(\.colorScheme) private var colorScheme
+    @ObservedObject var join: PanelWiFiJoinController
     let state: WiFiPanelState
     let onBack: () -> Void
     let onRequestNameAccess: () -> Void
@@ -69,10 +70,6 @@ struct WiFiNetworkListView: View {
             }
 
             Divider()
-            Text(localization.string(.wifiActionSwitchingHint))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
             Button(localization.string(.wifiActionOpenSettings), action: onOpenWiFiSettings)
                 .buttonStyle(.plain)
                 .accessibilityLabel(localization.string(.wifiActionOpenSettings))
@@ -220,14 +217,20 @@ struct WiFiNetworkListView: View {
 
     private func networkRow(_ row: PanelWiFiNetworkRow) -> some View {
         Button {
-            if row.opensSettings { onOpenWiFiSettings() }
+            switch row.action {
+            case .none: break
+            case .openSettings: onOpenWiFiSettings()
+            case .joinSaved, .joinOpen:
+                let action = row.action
+                join.start(row.key, action: action) { onRefresh() }
+            }
         } label: {
             HStack(alignment: .center, spacing: 10) {
                 if row.selected {
                     Image(systemName: "checkmark")
                         .frame(width: 16, height: 16, alignment: .center)
                         .foregroundStyle(connectedMarkerColor)
-                        .opacity(row.opensSettings ? 1 : 0)
+                        .opacity(row.action != .none ? 1 : 0)
                         // The button's accessibility label already says
                         // "Connected"; the marker is decoration.
                         .accessibilityHidden(true)
@@ -240,6 +243,13 @@ struct WiFiNetworkListView: View {
                     .lineLimit(1)
                     .truncationMode(.tail)
                 Spacer(minLength: 8)
+                if join.pending == row.key {
+                    ProgressView().controlSize(.small)
+                        .accessibilityLabel(localization.string(.bluetoothStateConnecting))
+                }
+                if join.failed == row.key {
+                    Text(localization.string(.bluetoothStateConnectFailed)).font(.caption)
+                }
                 if let marker = row.securityMarker {
                     Image(systemName: marker)
                         .font(.caption)
@@ -262,9 +272,9 @@ struct WiFiNetworkListView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(!row.opensSettings)
+        .disabled(row.action == .none || join.pending != nil)
         .overlay(alignment: .leading) {
-            if row.selected && !row.opensSettings {
+            if row.selected && row.action == .none {
                 // A disabled button dims its whole label, but connection state
                 // is not a control — draw the marker again outside that dimming.
                 // Keep this frame and leading alignment in sync with the marker

@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "添加已知网络";
 "settings.wakeWiFi.empty" = "未找到已知网络。在系统中先连接一次，再点刷新。";
 "settings.wakeWiFi.hotspot" = "备用手机热点";
+
+"settings.wakeBluetooth.title" = "唤醒时重连蓝牙设备";
+"settings.wakeBluetooth.description" = "Mac 唤醒时，自动尝试连接下方勾选的已配对设备。";

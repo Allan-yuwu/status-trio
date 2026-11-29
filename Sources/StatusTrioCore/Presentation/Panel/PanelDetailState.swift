@@ -44,7 +44,7 @@ struct PanelWiFiNetworkRow: Equatable, Sendable {
     let securityMarker: String?
     let selected: Bool
     let accessibilityLabel: String
-    let opensSettings: Bool
+    let action: WiFiNetworkRowAction
 }
 
 struct WiFiPanelState: Equatable, Sendable {

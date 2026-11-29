@@ -13,6 +13,7 @@ final class PanelListScrollingTests: XCTestCase {
 
         let managed = try measure {
             WiFiNetworkListView(
+                join: PanelWiFiJoinController(),
                 state: state,
                 onBack: {},
                 onRequestNameAccess: {},
@@ -37,6 +38,7 @@ final class PanelListScrollingTests: XCTestCase {
 
         let standalone = try measure {
             WiFiNetworkListView(
+                join: PanelWiFiJoinController(),
                 state: state,
                 onBack: {},
                 onRequestNameAccess: {},
@@ -146,7 +148,7 @@ final class PanelListScrollingTests: XCTestCase {
                 securityMarker: "lock.fill",
                 selected: index == 0,
                 accessibilityLabel: "Network \(index)",
-                opensSettings: false
+                action: .none
             )
         }
         return WiFiPanelState(

@@ -6,10 +6,10 @@ have to be answered one issue at a time.
 
 ## Manual switching from the Wi-Fi panel
 
-The Wi-Fi page shows the network you are on, the nearby networks macOS knows about,
-and the link details of the current connection. It does not join or switch networks:
-choosing any network other than the current one opens the Wi-Fi pane of System
-Settings, and Status Trio never reads or stores Wi-Fi passwords.
+Select a saved network or an open network in the Wi-Fi panel to connect. The
+checkmark follows the actual association. If an attempt fails, the panel keeps
+the system Wi-Fi settings button available. New networks that require credentials
+use the system settings for enrollment. The app does not read saved passwords.
 
 In this fork, Settings › Network also offers an opt-in automatic connection
 rule. Add saved Wi-Fi networks in priority order and optionally pick a phone

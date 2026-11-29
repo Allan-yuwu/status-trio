@@ -59,7 +59,7 @@ extension WiFiNetworkScanning {
 
 /// CoreWLAN exposes synchronous scan APIs. This worker owns a serial queue so
 /// those calls never run on the main actor and cannot overlap.
-private final class CoreWLANNetworkWorker: @unchecked Sendable, WiFiNetworkScanning {
+final class CoreWLANNetworkWorker: @unchecked Sendable, WiFiNetworkScanning {
     private let queue = DispatchQueue(label: "StatusTrio.CoreWLANNetworkWorker")
     private let knownNetworkProvider: any WiFiKnownNetworkProviding
 
@@ -132,7 +132,7 @@ private final class CoreWLANNetworkWorker: @unchecked Sendable, WiFiNetworkScann
         }
     }
 
-    private func securityKind(for network: CWNetwork) -> WiFiSecurityKind {
+    static func securityKind(for network: CWNetwork) -> WiFiSecurityKind {
         let preferredKinds: [(CWSecurity, WiFiSecurityKind)] = [
             (.wpa3Transition, .wpa3Transition),
             (.wpa3Enterprise, .wpa3Enterprise),
@@ -161,7 +161,7 @@ private final class CoreWLANNetworkWorker: @unchecked Sendable, WiFiNetworkScann
             bssid: network.bssid,
             rssi: normalizedMeasurement(network.rssiValue),
             channel: network.wlanChannel?.channelNumber,
-            security: securityKind(for: network)
+            security: Self.securityKind(for: network)
         )
     }
 
@@ -257,6 +257,7 @@ final class WiFiNetworkController: ObservableObject {
     @Published private(set) var networks: [WiFiNetwork] = []
     @Published private(set) var details = WiFiConnectionDetails.unavailable
     @Published private(set) var state: WiFiListState = .idle
+    let panelJoin = PanelWiFiJoinController()
     private let worker: any WiFiNetworkScanning
     private let now: () -> Date
     /// A full scan sweeps every channel, so the automatic path may not run one
@@ -300,6 +301,7 @@ final class WiFiNetworkController: ObservableObject {
     func deactivate() {
         guard isActive else { return }
         isActive = false
+        panelJoin.cancel()
         _ = scanGate.advance()
         periodicRefreshTask?.cancel()
         periodicRefreshTask = nil
@@ -323,6 +325,7 @@ final class WiFiNetworkController: ObservableObject {
         let permissionChanged = nameAccess.map { $0 != lastNameAccess } ?? false
         if let nameAccess { lastNameAccess = nameAccess }
         if permissionChanged {
+            panelJoin.cancel()
             _ = scanGate.advance()
             networks = []
             details = .unavailable
@@ -368,6 +371,7 @@ final class WiFiNetworkController: ObservableObject {
     }
     func setPower(_ enabled: Bool) {
         guard isActive else { return }
+        panelJoin.cancel()
 
         _ = scanGate.advance()
         worker.setPower(enabled) { [weak self] changed in
@@ -389,6 +393,7 @@ final class WiFiNetworkController: ObservableObject {
     /// still refreshes the cached scan as the normal path does. The snapshot is
     /// refreshed by the regular monitor cadence afterward.
     func setPowerFromQuickAction(_ enabled: Bool, completion: @escaping @MainActor (Bool) -> Void = { _ in }) {
+        panelJoin.cancel()
         _ = scanGate.advance()
         worker.setPower(enabled) { [weak self] changed in
             Task { @MainActor [weak self] in

@@ -1285,6 +1285,57 @@
     },
     {
       "accessPolicy" : {
+        "containsSensitiveInfo" : true,
+        "developmentProfile" : false,
+        "externalRead" : false,
+        "externalWrite" : false,
+        "requiresConfirmation" : false,
+        "systemSideEffect" : false,
+        "transferable" : false,
+        "uiAccessible" : true
+      },
+      "category" : "bluetooth",
+      "enabledWhen" : {
+        "capability" : "permission.bluetooth",
+        "type" : "capability"
+      },
+      "id" : "bluetooth.wake.devices",
+      "storageKey" : "wakeBluetoothAddresses",
+      "title" : "唤醒时重连的设备",
+      "type" : "set",
+      "uiPath" : "设置 › 蓝牙 › 唤醒时重连"
+    },
+    {
+      "accessPolicy" : {
+        "containsSensitiveInfo" : false,
+        "developmentProfile" : false,
+        "externalRead" : false,
+        "externalWrite" : false,
+        "requiresConfirmation" : true,
+        "systemSideEffect" : true,
+        "transferable" : false,
+        "uiAccessible" : true
+      },
+      "category" : "bluetooth",
+      "defaultValue" : false,
+      "effectiveWhen" : {
+        "capability" : "permission.bluetooth",
+        "type" : "capability"
+      },
+      "id" : "bluetooth.wake.enabled",
+      "performanceImpact" : {
+        "activation" : "onDemand",
+        "resources" : [
+          "pairedBluetoothConnection"
+        ]
+      },
+      "storageKey" : "wakeBluetoothEnabled",
+      "title" : "唤醒时重连",
+      "type" : "boolean",
+      "uiPath" : "设置 › 蓝牙 › 唤醒时重连"
+    },
+    {
+      "accessPolicy" : {
         "containsSensitiveInfo" : false,
         "developmentProfile" : true,
         "externalRead" : true,

@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "Добавить сохранённую сеть";
 "settings.wakeWiFi.empty" = "Нет сохранённых сетей. Подключитесь в macOS и обновите список.";
 "settings.wakeWiFi.hotspot" = "Резервная точка доступа";
+
+"settings.wakeBluetooth.title" = "Подключать устройства Bluetooth при пробуждении";
+"settings.wakeBluetooth.description" = "При выходе из сна Mac пытается подключить выбранные ниже сопряжённые устройства.";

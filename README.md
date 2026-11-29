@@ -59,7 +59,7 @@ Status Trio is a native macOS status app that combines Wi-Fi, battery, and volum
 - **One icon, three signals** — battery, Wi-Fi, and volume share one icon in the menu bar, the Dock, or both, and a Bluetooth device that is playing can take the middle spot with its own symbol.
 - **Bluetooth** — the volume indicator turns blue while it plays. The panel lists paired devices you can tap to connect or disconnect, shows battery levels by default, and stays off until you enable it.
 - **Battery** — percentage, charging or plugged in, time to full, and a color when it runs low. Open the row for adapter power, voltage, current, cycle count, and Low Power Mode, plus optional estimated power flow and a CPU energy-impact list. Supported Apple silicon Macs on macOS 26.4 or later can also override the charge limit with **Charge to Full Now**.
-- **Wi-Fi** — the network you are on and how strong the signal is. Open it to see nearby networks, check the link details, or switch Wi-Fi off. Switching between networks happens in the Wi-Fi pane of System Settings.
+- **Wi-Fi** — the network you are on and how strong the signal is. Open it to see nearby networks, check the link details, or switch Wi-Fi off. Select a saved or open network to connect from the panel.
 - **Volume** — level, mute, and the output device, drawn as dots or an arc. Scroll the whole panel or just the control, and pick which direction turns it up.
 - **Make it yours** — icon size, symbol scale, ring thickness, status colors, and which sections the popover shows, in the order you want.
 - **Menu bar, Dock, or both** — and the Dock icon can follow the system style or stay dark or light.
@@ -190,7 +190,8 @@ The ad-hoc-signed bundle is intended for local personal use. Gatekeeper may reje
 
 Two boundaries macOS and this project draw deliberately. Both are explained in [Known limitations](docs/known-limitations.md).
 
-- **Automatic Wi-Fi in this fork.** In Settings › Network, select saved Wi-Fi networks in priority order and a fallback phone hotspot. Enable **Connect on wake**. While on that hotspot, Status Trio checks for preferred Wi-Fi and asks macOS to join it. The app never reads Wi-Fi passwords. Manual selection from the popover opens System Settings.
+- **Automatic Wi-Fi in this fork.** In Settings › Network, select saved Wi-Fi networks in priority order and a fallback phone hotspot. Enable **Connect on wake**. While on that hotspot, Status Trio checks for preferred Wi-Fi and asks macOS to join it. The app never reads Wi-Fi passwords. New secured networks use System Settings for enrollment.
+- **Wake Bluetooth reconnection.** In Settings › Bluetooth, enable reconnect on wake and check the paired devices to reconnect. Already connected devices are skipped.
 - **Charge-limit control uses a private interface.** The opt-in **Charge to Full Now** action appears only on supported Apple silicon Macs on macOS 26.4 or later, uses a private PowerUI interface, and can be turned off in Battery settings; availability and behavior depend on macOS. The limit may stay at 100% after charging or unplugging and is not restored automatically, so restore it in System Settings if needed. Low Power Mode uses a separate [opt-in privileged helper](docs/privileged-helper.md).
 
 ## Languages

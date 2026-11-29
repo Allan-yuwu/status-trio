@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "Gespeichertes WLAN hinzufügen";
 "settings.wakeWiFi.empty" = "Keine gespeicherten WLANs. In macOS verbinden und dann aktualisieren.";
 "settings.wakeWiFi.hotspot" = "Ersatz-Hotspot";
+
+"settings.wakeBluetooth.title" = "Bluetooth-Geräte beim Aufwachen verbinden";
+"settings.wakeBluetooth.description" = "Beim Aufwachen versucht der Mac, die unten ausgewählten gekoppelten Geräte wieder zu verbinden.";

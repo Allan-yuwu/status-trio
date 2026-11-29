@@ -127,7 +127,7 @@ final class WirelessListModelsTests: XCTestCase {
         XCTAssertEqual(WiFiNetworkPresentation.detailsSection(for: .connected), .known)
     }
 
-    func testEveryWiFiRowOpensSystemSettingsExceptTheConnectedOne() {
+    func testKnownNetworksJoinAndNewSecuredNetworksUseSystemCredentials() {
         let known = WiFiNetwork.merge(
             [
                 WiFiNetworkCandidate(
@@ -166,7 +166,7 @@ final class WirelessListModelsTests: XCTestCase {
             connectedBSSID: "01"
         )[0]
 
-        XCTAssertEqual(WiFiNetworkPresentation.action(for: known), .openSettings)
+        XCTAssertEqual(WiFiNetworkPresentation.action(for: known), .joinSaved)
         XCTAssertEqual(WiFiNetworkPresentation.action(for: unknown), .openSettings)
         XCTAssertEqual(WiFiNetworkPresentation.action(for: connected), .none)
     }
