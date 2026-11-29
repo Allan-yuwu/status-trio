@@ -1450,3 +1450,11 @@
 "hardware.monitor.settings.refresh.topApps.description" = "How often the detail-page list refreshes. The memory list keeps its own 6 s floor and won't go faster.";
 "hardware.monitor.settings.group.sampling.footnote" = "The panel and the menu bar/Dock icons share one hardware sample. These intervals only control how often the panel refreshes; icons stay responsive and nothing is read twice.";
 "settings.hardwareRing.iconRefreshNote" = "The icon refreshes at each metric's fastest cadence (CPU/GPU about 2 s, network/disk about 1 s, temperature about 4 s) and only redraws when its displayed content changes, so it stays responsive. It is not affected by the panel update frequency.";
+
+"settings.wakeWiFi.title" = "Automatic Wi-Fi";
+"settings.wakeWiFi.enabled" = "Connect on wake";
+"settings.wakeWiFi.description" = "Try Wi-Fi networks in order, then the hotspot. While using the hotspot, switch back when a preferred Wi-Fi is available.";
+"settings.wakeWiFi.priority" = "Wi-Fi priority (drag to reorder)";
+"settings.wakeWiFi.add" = "Add a saved network";
+"settings.wakeWiFi.empty" = "No saved networks found. Connect once in macOS, then refresh.";
+"settings.wakeWiFi.hotspot" = "Fallback phone hotspot";

@@ -8,4 +8,6 @@ Generated from `SettingsSemanticCatalog`. Do not edit by hand.
 | `network.prioritizeErrors` | 优先显示网络错误 | `boolean` | — | prioritizesNetworkErrors |
 | `network.showLocalIPAddress` | 显示本地 IP | `boolean` | — | showsLocalIPAddress |
 | `network.symbolScale` | Wi-Fi 符号缩放 | `number` | — | wifiSymbolScale |
+| `network.wakeWiFi.enabled` | 唤醒时自动连接 | `boolean` | false | wakeWiFiEnabled |
+| `network.wakeWiFi.selection` | 首选 Wi-Fi 与备用热点 | `object` | — | wakeWiFiSelection |
 | `network.wifiBottomIndicatorStyle` | Wi-Fi 底部样式 | `enumeration` | — | wifiBottomIndicatorStyle |

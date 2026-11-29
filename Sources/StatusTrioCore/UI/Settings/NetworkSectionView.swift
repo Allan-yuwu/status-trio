@@ -22,6 +22,7 @@ struct NetworkSectionView: View {
                 wifiPermissionNotice
             }
             panelGroup
+            WakeWiFiSettingsGroup(store: store, access: statusStore.snapshot.wifi.nameAccess)
         }
     }
 

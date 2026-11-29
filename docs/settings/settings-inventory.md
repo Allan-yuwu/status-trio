@@ -333,3 +333,5 @@ These keys are still read for migration/data continuity but are **not** the auth
 - `Sources/StatusTrioCore/Settings/SettingsTransferSession.swift`
 - `Sources/StatusTrioCore/Settings/SettingsTransferValue.swift`
 
+
+唤醒时自动连接位于「设置 › 网络」。`wakeWiFiEnabled`（默认关闭）和 `wakeWiFiSelection`（首选网络顺序及备用热点）仅保存在此 Mac，排除在设置传输和开发配置之外。

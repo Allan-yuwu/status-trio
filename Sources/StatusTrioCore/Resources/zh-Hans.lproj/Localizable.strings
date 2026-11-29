@@ -1451,3 +1451,11 @@
 "hardware.monitor.settings.refresh.topApps.description" = "详情页底部列表的刷新间隔。内存列表受自身 6 秒下限限制，不会更快。";
 "hardware.monitor.settings.group.sampling.footnote" = "面板与菜单栏/Dock 图标共用同一次硬件采样。下面的间隔只决定面板多久刷新一次，图标仍保持灵敏，不会重复读取硬件。";
 "settings.hardwareRing.iconRefreshNote" = "图标按各指标的最快节奏刷新（CPU/GPU 约 2 秒，网络/磁盘约 1 秒，温度约 4 秒），仅在显示内容变化时重绘，以保持灵敏；不受「面板更新频率」影响。";
+
+"settings.wakeWiFi.title" = "自动连接网络";
+"settings.wakeWiFi.enabled" = "唤醒时自动连接";
+"settings.wakeWiFi.description" = "按顺序尝试 Wi-Fi，最后尝试手机热点。使用热点时，发现可连接的首选 Wi-Fi 就自动切换。";
+"settings.wakeWiFi.priority" = "Wi-Fi 优先级（拖动排序）";
+"settings.wakeWiFi.add" = "添加已知网络";
+"settings.wakeWiFi.empty" = "未找到已知网络。在系统中先连接一次，再点刷新。";
+"settings.wakeWiFi.hotspot" = "备用手机热点";

@@ -878,6 +878,20 @@ enum SettingsSemanticCatalog {
             d.options = [opt("dots", "点阵"), opt("arc", "弧线")]
             d.storageKey = "metricBottomIndicatorStyle"; d.accessPolicy = .profileSafe; d.provider = "core"
         },
+        pref("network.wakeWiFi.enabled", "唤醒时自动连接", "network", .boolean) { d in
+            d.uiPath = "设置 › 网络 › 自动连接网络"
+            d.defaultValue = b(false)
+            d.storageKey = "wakeWiFiEnabled"
+            d.accessPolicy = systemRestricted
+            d.effectiveWhen = .capability("permission.location")
+            d.performanceImpact = SettingsPerformanceImpact(resources: ["wakeWiFiScan"], activation: .onDemand)
+        },
+        pref("network.wakeWiFi.selection", "首选 Wi-Fi 与备用热点", "network", .object) { d in
+            d.uiPath = "设置 › 网络 › 自动连接网络"
+            d.storageKey = "wakeWiFiSelection"
+            d.accessPolicy = sensitiveDescribed
+            d.enabledWhen = .capability("permission.location")
+        },
         pref("network.wifiBottomIndicatorStyle", "Wi-Fi 底部样式", "network", .enumeration, "底部 Wi-Fi 指示使用点阵或弧线。") { d in
             d.uiPath = "设置 › 网络 › 底部样式"
             d.options = [opt("dots", "点阵"), opt("arc", "弧线")]

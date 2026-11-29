@@ -2704,6 +2704,17 @@ final class SettingsStore: ObservableObject {
         )
     }
 
+    @Published var wakeWiFiEnabled: Bool {
+        didSet { defaults.set(wakeWiFiEnabled, forKey: "wakeWiFiEnabled") }
+    }
+    @Published var wakeWiFiSelection: WakeWiFiSelection {
+        didSet {
+            if let data = try? JSONEncoder().encode(wakeWiFiSelection) {
+                defaults.set(data, forKey: "wakeWiFiSelection")
+            }
+        }
+    }
+
     let defaults: UserDefaults
     private let persistCoalescingInterval: Duration
     /// Whether this bundle is a development build (carries a
@@ -2796,6 +2807,10 @@ final class SettingsStore: ObservableObject {
         backgroundUITestingForcesHardwareMonitor: Bool = false
     ) {
         self.defaults = defaults
+        wakeWiFiEnabled = defaults.bool(forKey: "wakeWiFiEnabled")
+        wakeWiFiSelection = defaults.data(forKey: "wakeWiFiSelection").flatMap {
+            try? JSONDecoder().decode(WakeWiFiSelection.self, from: $0)
+        } ?? WakeWiFiSelection()
         self.persistCoalescingInterval = persistCoalescingInterval
         self.isDevelopmentBuild = isDevelopmentBuild
         self.statusPanelShortcut = defaults
