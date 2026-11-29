@@ -3144,6 +3144,57 @@
     {
       "accessPolicy" : {
         "containsSensitiveInfo" : false,
+        "developmentProfile" : false,
+        "externalRead" : false,
+        "externalWrite" : false,
+        "requiresConfirmation" : true,
+        "systemSideEffect" : true,
+        "transferable" : false,
+        "uiAccessible" : true
+      },
+      "category" : "network",
+      "defaultValue" : false,
+      "effectiveWhen" : {
+        "capability" : "permission.location",
+        "type" : "capability"
+      },
+      "id" : "network.wakeWiFi.enabled",
+      "performanceImpact" : {
+        "activation" : "onDemand",
+        "resources" : [
+          "wakeWiFiScan"
+        ]
+      },
+      "storageKey" : "wakeWiFiEnabled",
+      "title" : "唤醒时自动连接",
+      "type" : "boolean",
+      "uiPath" : "设置 › 网络 › 自动连接网络"
+    },
+    {
+      "accessPolicy" : {
+        "containsSensitiveInfo" : true,
+        "developmentProfile" : false,
+        "externalRead" : false,
+        "externalWrite" : false,
+        "requiresConfirmation" : false,
+        "systemSideEffect" : false,
+        "transferable" : false,
+        "uiAccessible" : true
+      },
+      "category" : "network",
+      "enabledWhen" : {
+        "capability" : "permission.location",
+        "type" : "capability"
+      },
+      "id" : "network.wakeWiFi.selection",
+      "storageKey" : "wakeWiFiSelection",
+      "title" : "首选 Wi-Fi 与备用热点",
+      "type" : "object",
+      "uiPath" : "设置 › 网络 › 自动连接网络"
+    },
+    {
+      "accessPolicy" : {
+        "containsSensitiveInfo" : false,
         "developmentProfile" : true,
         "externalRead" : true,
         "externalWrite" : false,

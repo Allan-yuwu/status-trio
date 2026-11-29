@@ -4,34 +4,25 @@ Status Trio is a status app, not a system control panel. A few boundaries are wo
 stating plainly, so the popover does what users expect and the same questions do not
 have to be answered one issue at a time.
 
-## Switching networks happens in System Settings
+## Manual switching from the Wi-Fi panel
 
 The Wi-Fi page shows the network you are on, the nearby networks macOS knows about,
 and the link details of the current connection. It does not join or switch networks:
 choosing any network other than the current one opens the Wi-Fi pane of System
 Settings, and Status Trio never reads or stores Wi-Fi passwords.
 
-That is a deliberate boundary rather than a missing feature. macOS keeps a saved
-network's password in the system keychain and exposes no public API that connects
-with a saved profile: `CWInterface.associate(to:password:)` needs the password
-itself, and `associate(password: nil)` is not credential reuse. An app that wants to
-switch between saved networks therefore has two options, and this project takes
-neither:
+In this fork, Settings › Network also offers an opt-in automatic connection
+rule. Add saved Wi-Fi networks in priority order and optionally pick a phone
+hotspot. On wake, the app asks macOS to join visible saved networks in that
+order. While on the selected hotspot it checks for preferred Wi-Fi about every
+45 seconds. Sleep, disabling the rule, and revoking Location access stop it.
+Network names are resolved locally and only selection fingerprints are saved.
 
-- **read the keychain**, by enumerating every saved Wi-Fi password or by asking for
-  one network at a time. Enumerating puts every password in the app. Asking one at a
-  time shows a system authorization prompt during an ordinary popover click, and a
-  stored password that has gone stale turns into a loop of prompts, because CoreWLAN
-  reports authentication failures without a stable error taxonomy — the app cannot
-  even tell the user that the password is wrong.
-- **store its own copy** of the passwords the user types. Such a copy goes stale as
-  soon as the password is changed anywhere else, and macOS saves the network itself
-  anyway, so the app ends up holding a second, older copy of a secret the system
-  already has.
-
-Switching Wi-Fi is also something macOS already does well: it auto-joins the networks
-you saved, and its own menu and pane switch between them. The popover therefore stays
-a status surface and hands this one job back to the system.
+Automatic joins use the system networksetup utility without supplying a
+password and check the actual associated SSID. Networks requiring interactive
+authentication may need a manual connection. A sleeping iPhone advertised only
+through Instant Hotspot is not a scannable Wi-Fi network. macOS handles waking
+that hotspot. To select it, connect it in macOS and refresh this settings page.
 
 ### Leftover items from older versions
 

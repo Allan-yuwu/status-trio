@@ -190,7 +190,7 @@ The ad-hoc-signed bundle is intended for local personal use. Gatekeeper may reje
 
 Two boundaries macOS and this project draw deliberately. Both are explained in [Known limitations](docs/known-limitations.md).
 
-- **Switching networks happens in System Settings.** Choosing a network in the popover opens the Wi-Fi pane; Status Trio never reads or stores Wi-Fi passwords, because macOS offers no public API to connect with a saved password and every alternative ends with the app holding them.
+- **Automatic Wi-Fi in this fork.** In Settings › Network, select saved Wi-Fi networks in priority order and a fallback phone hotspot. Enable **Connect on wake**. While on that hotspot, Status Trio checks for preferred Wi-Fi and asks macOS to join it. The app never reads Wi-Fi passwords. Manual selection from the popover opens System Settings.
 - **Charge-limit control uses a private interface.** The opt-in **Charge to Full Now** action appears only on supported Apple silicon Macs on macOS 26.4 or later, uses a private PowerUI interface, and can be turned off in Battery settings; availability and behavior depend on macOS. The limit may stay at 100% after charging or unplugging and is not restored automatically, so restore it in System Settings if needed. Low Power Mode uses a separate [opt-in privileged helper](docs/privileged-helper.md).
 
 ## Languages

@@ -1451,3 +1451,11 @@
 "hardware.monitor.settings.refresh.topApps.description" = "Cada cuánto se actualiza la lista de la página de detalle. La lista de memoria conserva su límite de 6 s.";
 "hardware.monitor.settings.group.sampling.footnote" = "El panel y los iconos de la barra de menús/Dock comparten una misma muestra de hardware. Estos intervalos solo controlan cada cuánto se actualiza el panel; los iconos siguen ágiles y nada se lee dos veces.";
 "settings.hardwareRing.iconRefreshNote" = "El icono se actualiza al ritmo más rápido de cada métrica (CPU/GPU unos 2 s, red/disco unos 1 s, temperatura unos 4 s) y solo se redibuja cuando cambia el contenido, para seguir ágil. No lo afecta la frecuencia de actualización del panel.";
+
+"settings.wakeWiFi.title" = "Wi-Fi automático";
+"settings.wakeWiFi.enabled" = "Conectar al salir del reposo";
+"settings.wakeWiFi.description" = "Prueba las redes en orden y después el punto de acceso. Al usarlo, cambia a una red preferida en cuanto esté disponible.";
+"settings.wakeWiFi.priority" = "Prioridad de Wi-Fi (arrastra para ordenar)";
+"settings.wakeWiFi.add" = "Añadir una red guardada";
+"settings.wakeWiFi.empty" = "No hay redes guardadas. Conéctate en macOS y actualiza la lista.";
+"settings.wakeWiFi.hotspot" = "Punto de acceso móvil de reserva";

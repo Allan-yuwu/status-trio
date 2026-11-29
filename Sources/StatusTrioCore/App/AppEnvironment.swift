@@ -25,6 +25,7 @@ final class AppEnvironment {
     private let bluetoothProfilerCache: BluetoothProfilerReportCache
     private let bluetoothNearbyBatteryOptOutSynchronizer = BluetoothNearbyBatteryOptOutSynchronizer()
     private let lowPowerModeControlSynchronizer = LowPowerModeControlSynchronizer()
+    private let wakeWiFi = WakeWiFiCoordinator()
     private let memoryPressureMonitor: MemoryPressureMonitor
     private let previewResourceLifecycle: PreviewResourceLifecycle
     let backgroundUITesting: BackgroundUITestingConfiguration
@@ -175,10 +176,12 @@ final class AppEnvironment {
         store.bindExternalVolumeSettings(settings)
         store.bindExternalBrightnessSettings(settings)
         store.start()
+        if !backgroundUITesting.isEnabled { wakeWiFi.start(settings: settings, store: store) }
         telemetryReporter.start()
     }
 
     func stop() {
+        wakeWiFi.stop()
         settings.flushPendingPersists()
         memoryPressureMonitor.stop()
         memoryPressureMonitor.onPressure = nil

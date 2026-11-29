@@ -1500,8 +1500,17 @@ final class SystemStatusStore: ObservableObject {
         if needed { volumeMonitor.refresh() }
     }
 
+    private var wakeWiFiIdentityNeeded = false
+
+    func setWakeWiFiIdentityNeeded(_ needed: Bool) {
+        guard needed != wakeWiFiIdentityNeeded else { return }
+        wakeWiFiIdentityNeeded = needed
+        wifiMonitor.setDetailsVisible(isPopoverVisible || needed)
+        wifiMonitor.refresh()
+    }
+
     private func updateDetailsVisibility() {
-        wifiMonitor.setDetailsVisible(isPopoverVisible)
+        wifiMonitor.setDetailsVisible(isPopoverVisible || wakeWiFiIdentityNeeded)
         volumeMonitor.setDetailsVisible(needsVolumeDetails)
         updateBrightnessDetailsVisibility()
     }
