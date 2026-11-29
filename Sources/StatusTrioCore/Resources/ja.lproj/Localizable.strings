@@ -1462,3 +1462,5 @@
 
 "settings.wakeBluetooth.title" = "スリープ解除時にBluetoothデバイスを再接続";
 "settings.wakeBluetooth.description" = "Macのスリープ解除時に、以下で選択したペアリング済みデバイスへの再接続を試みます。";
+
+"vpn.power.permissionRequired" = "システム設定 → プライバシーとセキュリティ → アクセシビリティでStatus Trioを許可してから、もう一度お試しください。";

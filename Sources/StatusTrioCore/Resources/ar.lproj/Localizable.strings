@@ -1462,3 +1462,5 @@
 
 "settings.wakeBluetooth.title" = "إعادة توصيل أجهزة Bluetooth عند الاستيقاظ";
 "settings.wakeBluetooth.description" = "عند تنبيه Mac، يحاول إعادة توصيل الأجهزة المقترنة المحددة أدناه.";
+
+"vpn.power.permissionRequired" = "اسمح لتطبيق Status Trio في إعدادات النظام ← الخصوصية والأمان ← تسهيلات الاستخدام، ثم أعد المحاولة.";

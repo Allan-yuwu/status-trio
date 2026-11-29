@@ -1461,3 +1461,5 @@
 
 "settings.wakeBluetooth.title" = "Reconnect Bluetooth devices on wake";
 "settings.wakeBluetooth.description" = "When this Mac wakes, try to reconnect the paired devices selected below.";
+
+"vpn.power.permissionRequired" = "Allow Status Trio in System Settings → Privacy & Security → Accessibility, then retry.";

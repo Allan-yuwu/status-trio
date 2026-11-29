@@ -99,6 +99,15 @@ final class VPNPowerTests: XCTestCase {
         XCTAssertFalse(controller.state.isChanging)
     }
 
+    func testPermissionRequiredIsReportedAndUnlocksTheControl() async {
+        let backend = FakeVPNConnectionBackend(result: .permissionRequired)
+        let controller = VPNPowerController(backend: backend)
+        let status = VPNStatusResolver.resolve(VPNProbeReading(services: [office]))
+        await controller.setPower(true, status: status)
+        XCTAssertEqual(controller.state.failure, .permissionRequired)
+        XCTAssertFalse(controller.state.isChanging)
+    }
+
     func testSuccessRefreshesStatusAndClearsFailure() async {
         let backend = FakeVPNConnectionBackend(result: .confirmed)
         var refreshes = 0

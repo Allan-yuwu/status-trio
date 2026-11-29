@@ -53,39 +53,6 @@ interface names would need maintaining on every macOS release and would still
 miss a new one; the address is what separates a tunnel carrying traffic from a
 tunnel that is merely present.
 
-## Power control (#272)
-
-The summary row uses its shield as the power button when the system exposes a configured
-System Settings VPN service. The target is the first service in
-`SCNetworkServiceCopyAll` order when disconnected. When any service reports
-connected or connecting, the switch targets that service instead, so turning it
-off cannot stop a different, disconnected first entry. The service ID, not its
-display name, is passed to `SCNetworkConnectionCreateWithServiceID`.
-
-The switch is **absent** when there is no configured service. A system proxy
-alone never creates a service and never shows a switch; a third-party
-NetworkExtension tunnel that only creates a `utun` is likewise read-only. It is
-disabled while a request is in flight, while SystemConfiguration reports
-`connecting`/`disconnecting`, or when the selected service is disabled. A
-failed start/stop, a rejected request, and a callback timeout each produce a
-short localized row message; the monitor is re-read even after a timeout so the
-row returns to the real system state.
-
-`SCNetworkConnectionStart`/`Stop` return values only acknowledge the request.
-The row leaves its changing state when the status callback reports the target
-state, or after a bounded 20-second timeout. The connection uses `linger: true`
-for a user-initiated connect, so closing the popover does not tear down a VPN
-the user just started. Stop uses `forceDisconnect: false`; if another client
-keeps the service connected, the timeout reports that the result was not
-confirmed rather than claiming a disconnect. No privileged helper, entitlement,
-`scutil` subprocess, private API, or admin network-preference write is used.
-
-The documented SystemConfiguration control surface only guarantees PPP
-services. IPSec/L2TP/IKEv2 services that appear in the service reader are shown
-with the same switch, but actual control on each OS build remains an evidence
-item (`NOT RUN` in automated tests). NetworkExtension configurations owned by
-another app are not system services and are outside the switch.
-
 ## Known limitations
 
 - **A system proxy is not a VPN.** Clash Verge in system-proxy mode sets
@@ -166,23 +133,20 @@ scutil --proxy
 | `PanelPresentationMapperTests.swift` | VPN power presentation on/off, changing, disabled and failure copy |
 | `LocalizationParityTests.swift` | All twelve languages carrying the VPN keys |
 
-## Shadowrocket control in this fork
+## System Settings control in this fork
 
-The VPN reader also recognizes a configured NetworkExtension service whose
-interface subtype is `com.liguangming.Shadowrocket`. The connected state is read
-from the kernel utun control socket owned by Shadowrocket’s packet-tunnel
-extension and intersected with the active tunnel interfaces. This handles the
-case where SystemConfiguration labels its NetworkExtension profile disconnected
-while the packet tunnel is running. Inspection failures disable control.
+The leading shield operates the switch in macOS **System Settings › VPN** using
+Accessibility. Status Trio needs Accessibility permission, which the user grants
+in System Settings › Privacy & Security › Accessibility. The app requests it
+only when the user clicks the VPN control. Reading the row never prompts.
 
-Click the leading shield to request `shadowrocket://disconnect` or
-`shadowrocket://connect` through the installed application. The control waits
-for the owned active tunnel to reach the requested state, with a bounded timeout.
-The request itself does not change the displayed state. After disconnect, the
-configured service remains available so the grey `shield.slash` can reconnect.
-The application may open Shadowrocket if required to handle its URL action.
+The selected configured VPN name must match one unambiguous switch. A sole
+switch can be selected when the system reports exactly one configured VPN. If
+the page has several indistinguishable switches, the request fails without
+pressing any of them. Already requested states are left in place.
 
-Unattributed tunnels and proxy-only configurations retain their monitoring
-behavior. System VPN profiles continue to use the existing framework backend.
-No local proxy configuration, routing rules, subscription, or credentials are
-edited by the control.
+The controller opens the system VPN settings page when necessary. It does not
+send client URL actions or run shortcuts. The UI switch is re-read to confirm
+the result, with a bounded timeout. Missing permission, unavailable controls,
+and ambiguous targets are reported as failures. The app uses the system's VPN
+configuration names and retains the disconnected row for reconnection.

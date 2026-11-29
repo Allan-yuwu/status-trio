@@ -1462,3 +1462,5 @@
 
 "settings.wakeBluetooth.title" = "Reconnecter les appareils Bluetooth au réveil";
 "settings.wakeBluetooth.description" = "À la sortie de veille, le Mac tente de reconnecter les appareils jumelés sélectionnés ci-dessous.";
+
+"vpn.power.permissionRequired" = "Autorisez Status Trio dans Réglages Système → Confidentialité et sécurité → Accessibilité, puis réessayez.";

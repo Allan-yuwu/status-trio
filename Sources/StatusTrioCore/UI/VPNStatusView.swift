@@ -42,6 +42,7 @@ struct VPNStatusView: View {
                     .truncationMode(.middle)
                 if let failure = state.vpnPower?.failureMessage {
                     Text(failure)
+                        .help(failure)
                         .font(.caption2)
                         .foregroundStyle(.red)
                         .lineLimit(1)
