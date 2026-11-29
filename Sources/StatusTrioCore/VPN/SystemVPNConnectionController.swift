@@ -12,9 +12,10 @@ final class SystemVPNConnectionController: VPNConnectionControlling {
             return .permissionRequired
         }
         if SystemVPNAccessibility.target(serviceName: service.name, allowsSingleSwitch: service.isOnlyConfiguredVPN) == nil {
-            guard await openVPNPane() else { return .rejected }
+            guard await loadSettingsInBackground() else { return .rejected }
         }
         var pressed = false
+        var selectedPane = false
         for _ in 0..<40 {
             guard !Task.isCancelled else { return .failed }
             if let target = SystemVPNAccessibility.target(serviceName: service.name,
@@ -24,24 +25,25 @@ final class SystemVPNConnectionController: VPNConnectionControlling {
                     guard AXUIElementPerformAction(target.element, kAXPressAction as CFString) == .success else { return .rejected }
                     pressed = true
                 }
+            } else if !pressed && !selectedPane {
+                selectedPane = SystemVPNAccessibility.selectVPNPane()
             }
             do { try await Task.sleep(for: .milliseconds(500)) } catch { return .failed }
         }
         return .timedOut
     }
 
-    private func openVPNPane() async -> Bool {
-        guard let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.systempreferences"),
-              let url = URL(string: "x-apple.systempreferences:com.apple.NetworkExtensionSettingsUI.NESettingsUIExtension") else { return false }
+    private func loadSettingsInBackground() async -> Bool {
+        guard let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.systempreferences") else { return false }
         let options = NSWorkspace.OpenConfiguration()
         options.activates = false
-        // The Settings URL handler can show its window even without activation.
-        // Ask Launch Services to keep this instance hidden as part of the open,
-        // rather than showing it and hiding it after the request completes.
+        // Opening a settings URL lets its handler show a window independently
+        // of Launch Services' flags. Launch only the hidden application, then
+        // select its VPN sidebar row through Accessibility without reopening it.
         options.hides = true
         options.promptsUserIfNeeded = false
         return await withCheckedContinuation { continuation in
-            NSWorkspace.shared.open([url], withApplicationAt: app, configuration: options) { _, error in
+            NSWorkspace.shared.openApplication(at: app, configuration: options) { _, error in
                 continuation.resume(returning: error == nil)
             }
         }

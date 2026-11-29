@@ -145,10 +145,12 @@ switch can be selected when the system reports exactly one configured VPN. If
 the page has several indistinguishable switches, the request fails without
 pressing any of them. Already requested states are left in place.
 
-The controller loads the system VPN settings page with Launch Services'
-`activates = false` and `hides = true` when necessary. Settings remains a
-background process because its Accessibility switch is the control backend.
-It does not activate a window and then hide it, and it does not
+The controller launches the Settings application with Launch Services'
+`activates = false` and `hides = true` when necessary, then selects its VPN
+sidebar row through Accessibility. Opening a Settings URL is deliberately
+avoided because its URL handler can show the window despite those flags.
+Settings remains a background process because its switch is the control
+backend. The controller does not raise or activate a window, and does not
 send client URL actions or run shortcuts. The UI switch is re-read to confirm
 the result, with a bounded timeout. Missing permission, unavailable controls,
 and ambiguous targets are reported as failures. The app uses the system's VPN

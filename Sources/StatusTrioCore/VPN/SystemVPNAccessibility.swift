@@ -46,6 +46,36 @@ enum SystemVPNAccessibility {
         return found[index]
     }
 
+    /// Navigate within the existing, possibly hidden Settings window. Never
+    /// raise the window or send the app a URL, reopen or activation request.
+    static func selectVPNPane() -> Bool {
+        guard AXIsProcessTrusted(), let pid = processID() else { return false }
+        let app = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(app, 0.25)
+        guard let windows = attribute(app, kAXWindowsAttribute) as? [AXUIElement],
+              windows.count == 1 else { return false }
+        if attribute(windows[0], kAXTitleAttribute) as? String == "VPN" { return true }
+        var remaining = 400
+        guard let sidebar = sidebar(in: windows[0], depth: 0, remaining: &remaining) else { return false }
+        let rows = (attribute(sidebar, kAXChildrenAttribute) as? [AXUIElement] ?? []).filter {
+            attribute($0, kAXRoleAttribute) as? String == kAXRowRole && labels(in: $0, depth: 0).contains("VPN")
+        }
+        guard rows.count == 1 else { return false }
+        if (attribute(rows[0], kAXSelectedAttribute) as? NSNumber)?.boolValue == true { return true }
+        if AXUIElementPerformAction(rows[0], kAXPressAction as CFString) == .success { return true }
+        return AXUIElementSetAttributeValue(rows[0], kAXSelectedAttribute as CFString, kCFBooleanTrue) == .success
+    }
+
+    private static func sidebar(in element: AXUIElement, depth: Int, remaining: inout Int) -> AXUIElement? {
+        guard depth < 12, remaining > 0 else { return nil }
+        remaining -= 1
+        if attribute(element, kAXIdentifierAttribute) as? String == "com.apple.settings.sidebar.collectionView" { return element }
+        for child in attribute(element, kAXChildrenAttribute) as? [AXUIElement] ?? [] {
+            if let result = sidebar(in: child, depth: depth + 1, remaining: &remaining) { return result }
+        }
+        return nil
+    }
+
     private static func collect(in element: AXUIElement, parent: AXUIElement?, depth: Int,
                                 remaining: inout Int, found: inout [Target]) {
         guard depth < 20, remaining > 0 else { return }
