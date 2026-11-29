@@ -45,7 +45,7 @@ struct VPNStatus: Equatable, Sendable {
     let tunnelInterfaces: [String]
     /// The name of the connected system VPN service, when one is up.
     let serviceName: String?
-    /// Configured system VPN services in `SCNetworkServiceCopyAll` order. The
+    /// Configured VPN services in `SCNetworkServiceCopyAll` order. The
     /// first is the summary row's default connect target (#272).
     var services: [VPNServiceReading] = []
     /// Set only when Mihomo's read-only control API can attribute an active
@@ -97,20 +97,27 @@ enum VPNConnectionState: Equatable, Sendable {
 }
 
 /// A system VPN service as SystemConfiguration reports it, including the
-/// stable service ID used for starts and stops (#272).
+/// stable service ID and its supported control provider.
+enum VPNControlProvider: Equatable, Sendable {
+    case system
+    case shadowrocket
+}
+
 struct VPNServiceReading: Equatable, Sendable {
     let serviceID: String
     let name: String
     let state: VPNConnectionState
     let isEnabled: Bool
+    var controlProvider: VPNControlProvider = .system
 
     var isConnected: Bool { state == .connected }
 
-    init(serviceID: String, name: String, state: VPNConnectionState, isEnabled: Bool) {
+    init(serviceID: String, name: String, state: VPNConnectionState, isEnabled: Bool, controlProvider: VPNControlProvider = .system) {
         self.serviceID = serviceID
         self.name = name
         self.state = state
         self.isEnabled = isEnabled
+        self.controlProvider = controlProvider
     }
 
     init(name: String, isConnected: Bool) {

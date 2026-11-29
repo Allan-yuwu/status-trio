@@ -132,22 +132,32 @@ final class SystemVPNServiceReader: @unchecked Sendable, VPNServiceReadingProvid
             return []
         }
 
+        let configuration = SCPreferencesGetValue(preferences, "NetworkServices" as CFString) as? [String: [String: Any]]
         return services.compactMap { service in
             guard let interface = SCNetworkServiceGetInterface(service),
-                  let type = SCNetworkInterfaceGetInterfaceType(interface) as String?,
-                  Self.vpnInterfaceTypes.contains(type) else {
-                return nil
-            }
+                  let type = SCNetworkInterfaceGetInterfaceType(interface) as String? else { return nil }
+            let id = SCNetworkServiceGetServiceID(service) as String? ?? ""
+            let identity = configuration?[id]?["Interface"] as? [String: Any]
+            let isShadowrocket = type == "VPN" && identity?["SubType"] as? String == ShadowrocketTunnelReader.bundleID
+            guard Self.vpnInterfaceTypes.contains(type) || isShadowrocket else { return nil }
             let name = (SCNetworkServiceGetName(service) as String?) ?? ""
             guard !name.isEmpty,
                   let serviceID = SCNetworkServiceGetServiceID(service) else {
                 return nil
             }
+            let state: VPNConnectionState
+            if isShadowrocket {
+                state = ShadowrocketTunnelReader.connectionState(
+                    owned: ShadowrocketTunnelReader().read(),
+                    active: Set(SystemTunnelInterfaceReader().readTunnelInterfaces())
+                )
+            } else {
+                state = Self.connectionState(serviceID: serviceID)
+            }
             return VPNServiceReading(
-                serviceID: serviceID as String,
-                name: name,
-                state: Self.connectionState(serviceID: serviceID),
-                isEnabled: SCNetworkServiceGetEnabled(service)
+                serviceID: serviceID as String, name: name, state: state,
+                isEnabled: SCNetworkServiceGetEnabled(service),
+                controlProvider: isShadowrocket ? .shadowrocket : .system
             )
         }
     }

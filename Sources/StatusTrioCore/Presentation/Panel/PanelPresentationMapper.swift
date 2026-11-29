@@ -232,7 +232,7 @@ enum PanelPresentationMapper {
             subtitle: subtitle,
             measurements: nil,
             symbol: .symbol(
-                name: status.isTunnelConnected ? "lock.shield.fill" : "lock.shield",
+                name: status.isActive ? "lock.shield.fill" : "shield.slash",
                 variableValue: nil,
                 fallback: nil
             ),

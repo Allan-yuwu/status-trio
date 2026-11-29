@@ -124,8 +124,8 @@ private final class FakeVPNConnectionBackend: VPNConnectionControlling, @uncheck
         self.delay = delay
     }
 
-    func setConnected(_ connected: Bool, serviceID: String) async -> VPNConnectionResult {
-        calls.append(VPNCall(connected: connected, serviceID: serviceID))
+    func setConnected(_ connected: Bool, service: VPNServiceReading) async -> VPNConnectionResult {
+        calls.append(VPNCall(connected: connected, serviceID: service.serviceID))
         if delay > .zero { try? await Task.sleep(for: delay) }
         return result
     }
