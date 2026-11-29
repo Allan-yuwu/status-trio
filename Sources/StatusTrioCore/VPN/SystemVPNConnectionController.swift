@@ -35,6 +35,11 @@ final class SystemVPNConnectionController: VPNConnectionControlling {
               let url = URL(string: "x-apple.systempreferences:com.apple.NetworkExtensionSettingsUI.NESettingsUIExtension") else { return false }
         let options = NSWorkspace.OpenConfiguration()
         options.activates = false
+        // The Settings URL handler can show its window even without activation.
+        // Ask Launch Services to keep this instance hidden as part of the open,
+        // rather than showing it and hiding it after the request completes.
+        options.hides = true
+        options.promptsUserIfNeeded = false
         return await withCheckedContinuation { continuation in
             NSWorkspace.shared.open([url], withApplicationAt: app, configuration: options) { _, error in
                 continuation.resume(returning: error == nil)
