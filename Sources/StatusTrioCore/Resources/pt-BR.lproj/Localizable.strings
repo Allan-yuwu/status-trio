@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "Adicionar rede salva";
 "settings.wakeWiFi.empty" = "Nenhuma rede salva. Conecte-se pelo macOS e atualize.";
 "settings.wakeWiFi.hotspot" = "Acesso pessoal de reserva";
+
+"settings.wakeBluetooth.title" = "Reconectar dispositivos Bluetooth ao despertar";
+"settings.wakeBluetooth.description" = "Ao sair do repouso, o Mac tenta reconectar os dispositivos emparelhados selecionados abaixo.";

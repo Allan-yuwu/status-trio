@@ -45,7 +45,7 @@ final class WiFiNetworkListContrastTests: XCTestCase {
             securityMarker: nil,
             selected: true,
             accessibilityLabel: "Contrast",
-            opensSettings: false
+            action: .none
         )
         let state = WiFiPanelState(
             detail: PanelDetailState(
@@ -61,6 +61,7 @@ final class WiFiNetworkListContrastTests: XCTestCase {
             messageIntent: .none
         )
         let view = WiFiNetworkListView(
+                join: PanelWiFiJoinController(),
             state: state,
             onBack: {},
             onRequestNameAccess: {},

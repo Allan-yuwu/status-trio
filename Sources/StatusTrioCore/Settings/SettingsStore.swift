@@ -2704,6 +2704,12 @@ final class SettingsStore: ObservableObject {
         )
     }
 
+    @Published var wakeBluetoothEnabled: Bool {
+        didSet { defaults.set(wakeBluetoothEnabled, forKey: "wakeBluetoothEnabled") }
+    }
+    @Published var wakeBluetoothAddresses: Set<String> {
+        didSet { defaults.set(wakeBluetoothAddresses.sorted(), forKey: "wakeBluetoothAddresses") }
+    }
     @Published var wakeWiFiEnabled: Bool {
         didSet { defaults.set(wakeWiFiEnabled, forKey: "wakeWiFiEnabled") }
     }
@@ -2807,6 +2813,8 @@ final class SettingsStore: ObservableObject {
         backgroundUITestingForcesHardwareMonitor: Bool = false
     ) {
         self.defaults = defaults
+        wakeBluetoothEnabled = defaults.bool(forKey: "wakeBluetoothEnabled")
+        wakeBluetoothAddresses = Set(defaults.stringArray(forKey: "wakeBluetoothAddresses") ?? [])
         wakeWiFiEnabled = defaults.bool(forKey: "wakeWiFiEnabled")
         wakeWiFiSelection = defaults.data(forKey: "wakeWiFiSelection").flatMap {
             try? JSONDecoder().decode(WakeWiFiSelection.self, from: $0)

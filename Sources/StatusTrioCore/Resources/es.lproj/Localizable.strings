@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "Añadir una red guardada";
 "settings.wakeWiFi.empty" = "No hay redes guardadas. Conéctate en macOS y actualiza la lista.";
 "settings.wakeWiFi.hotspot" = "Punto de acceso móvil de reserva";
+
+"settings.wakeBluetooth.title" = "Reconectar dispositivos Bluetooth al despertar";
+"settings.wakeBluetooth.description" = "Al salir del reposo, el Mac intenta reconectar los dispositivos enlazados seleccionados abajo.";

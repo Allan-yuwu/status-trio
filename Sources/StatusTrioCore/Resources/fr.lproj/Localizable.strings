@@ -1459,3 +1459,6 @@
 "settings.wakeWiFi.add" = "Ajouter un réseau enregistré";
 "settings.wakeWiFi.empty" = "Aucun réseau enregistré. Connectez-vous dans macOS, puis actualisez.";
 "settings.wakeWiFi.hotspot" = "Partage de connexion de secours";
+
+"settings.wakeBluetooth.title" = "Reconnecter les appareils Bluetooth au réveil";
+"settings.wakeBluetooth.description" = "À la sortie de veille, le Mac tente de reconnecter les appareils jumelés sélectionnés ci-dessous.";

@@ -134,6 +134,7 @@ struct StatusPopoverView: View {
                 )
             case .wifi:
                 WiFiNetworkListView(
+                    join: panel.store.wifiNetworks.panelJoin,
                     state: panel.wifiDetails,
                     onBack: { panel.showSummaryPage() },
                     onRequestNameAccess: requestWiFiNameAccess,

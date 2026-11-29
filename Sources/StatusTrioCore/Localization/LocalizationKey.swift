@@ -16,6 +16,8 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
     case iconDesignerInputSourceSummary = "iconDesigner.editor.inputSourceSummary"
     case iconDesignerBluetoothSummary = "iconDesigner.editor.bluetoothSummary"
     case iconDesignerVolumeSummary = "iconDesigner.editor.volumeSummary"
+    case wakeBluetoothTitle = "settings.wakeBluetooth.title"
+    case wakeBluetoothDescription = "settings.wakeBluetooth.description"
     case wakeWiFiTitle = "settings.wakeWiFi.title"
     case wakeWiFiEnabled = "settings.wakeWiFi.enabled"
     case wakeWiFiDescription = "settings.wakeWiFi.description"

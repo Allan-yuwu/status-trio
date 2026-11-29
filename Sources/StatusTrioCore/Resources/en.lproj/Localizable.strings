@@ -1458,3 +1458,6 @@
 "settings.wakeWiFi.add" = "Add a saved network";
 "settings.wakeWiFi.empty" = "No saved networks found. Connect once in macOS, then refresh.";
 "settings.wakeWiFi.hotspot" = "Fallback phone hotspot";
+
+"settings.wakeBluetooth.title" = "Reconnect Bluetooth devices on wake";
+"settings.wakeBluetooth.description" = "When this Mac wakes, try to reconnect the paired devices selected below.";

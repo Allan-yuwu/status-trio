@@ -391,7 +391,12 @@ enum PanelDetailMapper {
         let description = connected
             ? localization.string(.wifiConnected)
             : localization.string(.wifiNotConnected)
-        let actionText = action == .openSettings ? ", \(localization.string(.wifiActionOpenSettings))" : ""
+        let actionText: String
+        switch action {
+        case .none: actionText = ""
+        case .openSettings: actionText = ", \(localization.string(.wifiActionOpenSettings))"
+        case .joinSaved, .joinOpen: actionText = ", \(localization.string(.bluetoothActionConnect))"
+        }
         let bars = network.rssi.map { StatusMappings.wifiBars(rssi: $0) }
         let signal: IconSymbolSource
         if let bars, bars > 0 {
@@ -407,7 +412,7 @@ enum PanelDetailMapper {
             securityMarker: network.security.requiresPassword ? "lock.fill" : nil,
             selected: connected,
             accessibilityLabel: "\(name), \(description)\(actionText)",
-            opensSettings: action == .openSettings
+            action: action
         )
     }
 

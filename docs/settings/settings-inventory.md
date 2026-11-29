@@ -335,3 +335,5 @@ These keys are still read for migration/data continuity but are **not** the auth
 
 
 唤醒时自动连接位于「设置 › 网络」。`wakeWiFiEnabled`（默认关闭）和 `wakeWiFiSelection`（首选网络顺序及备用热点）仅保存在此 Mac，排除在设置传输和开发配置之外。
+
+「设置 › 蓝牙 › 唤醒时重连蓝牙设备」默认关闭。启用后，仅在唤醒后的短时间内重试选中的已配对设备。开关和设备地址仅保存在此 Mac，不参与设置传输或开发配置。

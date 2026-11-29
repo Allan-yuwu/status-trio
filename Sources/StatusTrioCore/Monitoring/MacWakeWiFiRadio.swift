@@ -42,6 +42,11 @@ actor MacWakeWiFiRadio: WakeWiFiRadio {
 
     func requestJoin(_ name: String, interface: String) async {
         guard !Task.isCancelled else { return }
+        await Self.joinSaved(name, interface: interface)
+    }
+
+    static func joinSaved(_ name: String, interface: String) async {
+        guard !Task.isCancelled else { return }
         _ = await BoundedProcessInvocation.run(
             executableURL: URL(fileURLWithPath: "/usr/sbin/networksetup"),
             arguments: ["-setairportnetwork", interface, name],

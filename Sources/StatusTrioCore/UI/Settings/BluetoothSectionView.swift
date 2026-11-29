@@ -59,6 +59,7 @@ struct BluetoothSectionView: View {
             showInStatusPanelRow
         }
 
+        wakeReconnectGroup
         deviceListGroup
         deviceOrderGroup
 
@@ -179,6 +180,37 @@ struct BluetoothSectionView: View {
     }
 
     @ViewBuilder
+    private var wakeReconnectGroup: some View {
+        SettingsGroup(localization.string(.wakeBluetoothTitle)) {
+            SettingsToggleRow(symbol: "keyboard", tint: .blue, title: localization.string(.wakeBluetoothTitle),
+                              subtitle: localization.string(.wakeBluetoothDescription), isOn: $store.wakeBluetoothEnabled)
+            if store.wakeBluetoothEnabled, bluetoothDevices.authorization == .allowed {
+                let devices = bluetoothDevices.devices.filter { BluetoothDeviceActionPolicy.isActionable($0) }
+                let addresses = Set(devices.map { BluetoothBatteryReader.normalizedAddress($0.id) })
+                ForEach(devices) { device in
+                    wakeDeviceToggle(device.name, address: BluetoothBatteryReader.normalizedAddress(device.id))
+                }
+                ForEach(store.wakeBluetoothAddresses.subtracting(addresses).sorted(), id: \.self) { address in
+                    wakeDeviceToggle(address, address: address)
+                }
+                if devices.isEmpty && store.wakeBluetoothAddresses.isEmpty {
+                    Text(localization.string(.bluetoothNoDevices)).foregroundStyle(.secondary).padding(10)
+                }
+            }
+        }
+    }
+
+    private func wakeDeviceToggle(_ name: String, address: String) -> some View {
+        Toggle(isOn: Binding(
+            get: { store.wakeBluetoothAddresses.contains(address) },
+            set: { enabled in
+                if enabled { store.wakeBluetoothAddresses.insert(address) }
+                else { store.wakeBluetoothAddresses.remove(address) }
+            }
+        )) { Text(verbatim: name) }
+        .toggleStyle(.checkbox).padding(.horizontal, 14).padding(.vertical, 4)
+    }
+
     private var deviceListGroup: some View {
         SettingsGroup(localization.string(.settingsBluetoothDeviceListGroup)) {
             SettingsToggleRow(

@@ -929,6 +929,20 @@ enum SettingsSemanticCatalog {
         pref("battery.statusColors", "电池状态颜色", "battery", .object, "各电量状态的自定义颜色（放电/充电/已连接/低电量/高电量/严重）；复合设置，含 batteryStatusColors.* 子键。") { d in
             d.uiPath = "设置 › 电池 › 状态颜色"; d.storageKey = "batteryStatusColors.discharging"; d.accessPolicy = describedNotWritable
         },
+        pref("bluetooth.wake.enabled", "唤醒时重连", "bluetooth", .boolean) { d in
+            d.uiPath = "设置 › 蓝牙 › 唤醒时重连"
+            d.storageKey = "wakeBluetoothEnabled"
+            d.defaultValue = b(false)
+            d.accessPolicy = systemRestricted
+            d.effectiveWhen = .capability("permission.bluetooth")
+            d.performanceImpact = SettingsPerformanceImpact(resources: ["pairedBluetoothConnection"], activation: .onDemand)
+        },
+        pref("bluetooth.wake.devices", "唤醒时重连的设备", "bluetooth", .set) { d in
+            d.uiPath = "设置 › 蓝牙 › 唤醒时重连"
+            d.storageKey = "wakeBluetoothAddresses"
+            d.accessPolicy = sensitiveDescribed
+            d.enabledWhen = .capability("permission.bluetooth")
+        },
         pref("bluetooth.deviceOrder", "蓝牙设备排序", "bluetooth", .orderedList, "蓝牙设备列表的显示顺序。") { d in
             d.uiPath = "设置 › 蓝牙 › 排序"; d.storageKey = "bluetoothDeviceOrder"; d.accessPolicy = describedNotWritable
         },
