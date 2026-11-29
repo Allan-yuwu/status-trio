@@ -2,6 +2,7 @@ import Foundation
 
 enum VPNConnectionResult: Equatable, Sendable {
     case confirmed
+    case permissionRequired
     case rejected
     case failed
     case timedOut
@@ -12,6 +13,7 @@ protocol VPNConnectionControlling: AnyObject, Sendable {
 }
 
 enum VPNPowerFailure: Equatable, Sendable {
+    case permissionRequired
     case requestRejected
     case failed
     case timedOut
@@ -22,9 +24,8 @@ struct VPNPowerState: Equatable, Sendable {
     var failure: VPNPowerFailure?
 }
 
-/// Owns one in-flight user request per row. `SCNetworkConnectionStart/Stop`
-/// returning true only means the system accepted the request; the result here
-/// comes from the backend's status callback or its bounded timeout.
+/// Owns one in-flight user request per row. The system switch is re-read to
+/// confirm the requested state. Missing permission and timeouts remain visible.
 @MainActor
 final class VPNPowerController: ObservableObject {
     private let backend: any VPNConnectionControlling
@@ -59,6 +60,8 @@ final class VPNPowerController: ObservableObject {
         switch result {
         case .confirmed:
             state.failure = nil
+        case .permissionRequired:
+            publishFailure(.permissionRequired)
         case .rejected:
             publishFailure(.requestRejected)
         case .failed:

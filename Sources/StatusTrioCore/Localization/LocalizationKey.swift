@@ -1263,6 +1263,7 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
     case vpnPowerTurnOff = "vpn.power.turnOff"
     case vpnPowerChanging = "vpn.power.changing"
     case vpnPowerFailed = "vpn.power.failed"
+    case vpnPowerPermissionRequired = "vpn.power.permissionRequired"
     case vpnPowerTimedOut = "vpn.power.timedOut"
     case wifiActionRequestNameAccess = "wifi.action.requestNameAccess"
     case wifiActionOpenLocationSettings = "wifi.action.openLocationSettings"

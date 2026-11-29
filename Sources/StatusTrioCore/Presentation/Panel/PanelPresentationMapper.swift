@@ -212,11 +212,11 @@ enum PanelPresentationMapper {
                 isChanging: powerState.isChanging,
                 canSetPower: !powerState.isChanging
                     && (service?.isEnabled ?? false)
-                    && service?.state != .invalid
                     && service?.state != .connecting
                     && service?.state != .disconnecting,
                 failureMessage: powerState.failure.map {
                     switch $0 {
+                    case .permissionRequired: localization.string(.vpnPowerPermissionRequired)
                     case .timedOut: localization.string(.vpnPowerTimedOut)
                     case .requestRejected, .failed: localization.string(.vpnPowerFailed)
                     }

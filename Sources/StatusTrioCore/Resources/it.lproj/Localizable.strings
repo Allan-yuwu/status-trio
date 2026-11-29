@@ -1462,3 +1462,5 @@
 
 "settings.wakeBluetooth.title" = "Riconnetti i dispositivi Bluetooth al risveglio";
 "settings.wakeBluetooth.description" = "Quando il Mac si riattiva, tenta di riconnettere i dispositivi abbinati selezionati qui sotto.";
+
+"vpn.power.permissionRequired" = "Consenti Status Trio in Impostazioni di Sistema → Privacy e sicurezza → Accessibilità, poi riprova.";

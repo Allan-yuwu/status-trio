@@ -117,7 +117,8 @@ final class SystemVPNServiceReader: @unchecked Sendable, VPNServiceReadingProvid
     static let vpnInterfaceTypes: Set<String> = [
         kSCNetworkInterfaceTypePPP as String,
         kSCNetworkInterfaceTypeIPSec as String,
-        kSCNetworkInterfaceTypeL2TP as String
+        kSCNetworkInterfaceTypeL2TP as String,
+        "VPN"
     ]
 
     func readServices() -> [VPNServiceReading] {
@@ -132,32 +133,19 @@ final class SystemVPNServiceReader: @unchecked Sendable, VPNServiceReadingProvid
             return []
         }
 
-        let configuration = SCPreferencesGetValue(preferences, "NetworkServices" as CFString) as? [String: [String: Any]]
-        return services.compactMap { service in
+        let configured = services.filter { service in
             guard let interface = SCNetworkServiceGetInterface(service),
-                  let type = SCNetworkInterfaceGetInterfaceType(interface) as String? else { return nil }
-            let id = SCNetworkServiceGetServiceID(service) as String? ?? ""
-            let identity = configuration?[id]?["Interface"] as? [String: Any]
-            let isShadowrocket = type == "VPN" && identity?["SubType"] as? String == ShadowrocketTunnelReader.bundleID
-            guard Self.vpnInterfaceTypes.contains(type) || isShadowrocket else { return nil }
-            let name = (SCNetworkServiceGetName(service) as String?) ?? ""
-            guard !name.isEmpty,
-                  let serviceID = SCNetworkServiceGetServiceID(service) else {
-                return nil
-            }
-            let state: VPNConnectionState
-            if isShadowrocket {
-                state = ShadowrocketTunnelReader.connectionState(
-                    owned: ShadowrocketTunnelReader().read(),
-                    active: Set(SystemTunnelInterfaceReader().readTunnelInterfaces())
-                )
-            } else {
-                state = Self.connectionState(serviceID: serviceID)
-            }
+                  let type = SCNetworkInterfaceGetInterfaceType(interface) as String? else { return false }
+            return Self.vpnInterfaceTypes.contains(type)
+        }
+        return configured.compactMap { service in
+            guard let name = SCNetworkServiceGetName(service) as String?, !name.isEmpty,
+                  let serviceID = SCNetworkServiceGetServiceID(service) else { return nil }
+            let only = configured.count == 1
+            let observed = SystemVPNAccessibility.readState(serviceName: name, allowsSingleSwitch: only)
             return VPNServiceReading(
-                serviceID: serviceID as String, name: name, state: state,
-                isEnabled: SCNetworkServiceGetEnabled(service),
-                controlProvider: isShadowrocket ? .shadowrocket : .system
+                serviceID: serviceID as String, name: name, state: observed ?? Self.connectionState(serviceID: serviceID),
+                isEnabled: SCNetworkServiceGetEnabled(service), isOnlyConfiguredVPN: only, hasSystemSwitchState: observed != nil
             )
         }
     }

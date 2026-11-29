@@ -1462,3 +1462,5 @@
 
 "settings.wakeBluetooth.title" = "Подключать устройства Bluetooth при пробуждении";
 "settings.wakeBluetooth.description" = "При выходе из сна Mac пытается подключить выбранные ниже сопряжённые устройства.";
+
+"vpn.power.permissionRequired" = "Разрешите Status Trio в Системных настройках → Конфиденциальность и безопасность → Универсальный доступ и повторите попытку.";

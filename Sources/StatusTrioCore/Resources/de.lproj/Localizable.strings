@@ -1462,3 +1462,5 @@
 
 "settings.wakeBluetooth.title" = "Bluetooth-Geräte beim Aufwachen verbinden";
 "settings.wakeBluetooth.description" = "Beim Aufwachen versucht der Mac, die unten ausgewählten gekoppelten Geräte wieder zu verbinden.";
+
+"vpn.power.permissionRequired" = "Erlaube Status Trio unter Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen und versuche es erneut.";

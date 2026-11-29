@@ -1462,3 +1462,5 @@
 
 "settings.wakeBluetooth.title" = "잠자기 해제 시 Bluetooth 기기 다시 연결";
 "settings.wakeBluetooth.description" = "Mac이 잠자기에서 깨어나면 아래에서 선택한 페어링된 기기에 다시 연결을 시도합니다.";
+
+"vpn.power.permissionRequired" = "시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 Status Trio를 허용한 후 다시 시도하세요.";

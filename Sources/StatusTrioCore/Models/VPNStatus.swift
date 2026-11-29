@@ -64,6 +64,7 @@ struct VPNStatus: Equatable, Sendable {
 
     var powerControlIsOn: Bool {
         services.contains { $0.state == .connected || $0.state == .connecting }
+            || (services.count == 1 && services[0].isOnlyConfiguredVPN && !services[0].hasSystemSwitchState && isTunnelConnected)
     }
 
     /// Stop the service that is actually up; a disconnected first entry must
@@ -98,26 +99,23 @@ enum VPNConnectionState: Equatable, Sendable {
 
 /// A system VPN service as SystemConfiguration reports it, including the
 /// stable service ID and its supported control provider.
-enum VPNControlProvider: Equatable, Sendable {
-    case system
-    case shadowrocket
-}
-
 struct VPNServiceReading: Equatable, Sendable {
     let serviceID: String
     let name: String
     let state: VPNConnectionState
     let isEnabled: Bool
-    var controlProvider: VPNControlProvider = .system
+    var isOnlyConfiguredVPN = false
+    var hasSystemSwitchState = false
 
     var isConnected: Bool { state == .connected }
 
-    init(serviceID: String, name: String, state: VPNConnectionState, isEnabled: Bool, controlProvider: VPNControlProvider = .system) {
+    init(serviceID: String, name: String, state: VPNConnectionState, isEnabled: Bool, isOnlyConfiguredVPN: Bool = false, hasSystemSwitchState: Bool = false) {
         self.serviceID = serviceID
         self.name = name
         self.state = state
         self.isEnabled = isEnabled
-        self.controlProvider = controlProvider
+        self.isOnlyConfiguredVPN = isOnlyConfiguredVPN
+        self.hasSystemSwitchState = hasSystemSwitchState
     }
 
     init(name: String, isConnected: Bool) {

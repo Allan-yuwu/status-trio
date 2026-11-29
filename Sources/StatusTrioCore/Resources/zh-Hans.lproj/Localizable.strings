@@ -1462,3 +1462,5 @@
 
 "settings.wakeBluetooth.title" = "唤醒时重连蓝牙设备";
 "settings.wakeBluetooth.description" = "Mac 唤醒时，自动尝试连接下方勾选的已配对设备。";
+
+"vpn.power.permissionRequired" = "请在系统设置的“隐私与安全 → 辅助功能”中允许 Status Trio，然后重试。";
