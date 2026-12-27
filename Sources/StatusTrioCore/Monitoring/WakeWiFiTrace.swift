@@ -9,6 +9,8 @@ let wakeWiFiLogger = Logger(
 /// SSIDs, BSSIDs, or display names; only fingerprints and state transitions.
 enum WakeWiFiTrace {
     static func record(_ event: String) {
-        wakeWiFiLogger.info("\(event, privacy: .public)")
+        // .notice persists to the unified log; .info is memory-only on macOS
+        // and cannot be read back with `log show` after a wake test.
+        wakeWiFiLogger.notice("\(event, privacy: .public)")
     }
 }

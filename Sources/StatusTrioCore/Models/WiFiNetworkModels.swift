@@ -65,17 +65,23 @@ struct WiFiNetwork: Identifiable, Equatable, Sendable {
     let candidates: [WiFiNetworkCandidate]
     let connectedBSSID: String?
     let isKnown: Bool
+    /// A designated Instant Hotspot that is not broadcasting yet. It has no
+    /// scan candidates, so it is offered as a join target rather than a
+    /// discovered network.
+    let isPersonalHotspot: Bool
 
     init(
         identity: WiFiNetworkIdentity,
         candidates: [WiFiNetworkCandidate],
         connectedBSSID: String?,
-        isKnown: Bool = false
+        isKnown: Bool = false,
+        isPersonalHotspot: Bool = false
     ) {
         self.identity = identity
         self.candidates = candidates
         self.connectedBSSID = connectedBSSID
         self.isKnown = isKnown
+        self.isPersonalHotspot = isPersonalHotspot
     }
 
     var id: WiFiNetworkIdentity { identity }
@@ -136,6 +142,7 @@ struct WiFiNetwork: Identifiable, Equatable, Sendable {
 enum WiFiNetworkRowAction: Equatable, Sendable {
     case none
     case openSettings
+    case joinHotspot
 }
 
 enum WiFiNetworkSection: Equatable, Sendable {
@@ -152,11 +159,31 @@ struct WiFiNetworkGroups {
 enum WiFiNetworkPresentation {
     static func grouped(
         _ networks: [WiFiNetwork],
-        wifiState: WiFiState = .connected
+        wifiState: WiFiState = .connected,
+        hotspotName: String? = nil
     ) -> WiFiNetworkGroups {
-        let personalHotspot = networks.filter { wifiState == .hotspot && $0.isConnected }
+        var personalHotspot = networks.filter { wifiState == .hotspot && $0.isConnected }
+        // Instant Hotspot devices are discovered over Bluetooth, not by a
+        // CoreWLAN scan. Offer the designated one even while it is asleep so
+        // the user can select it from the panel instead of the system menu.
+        if let hotspotName, !hotspotName.isEmpty,
+           !personalHotspot.contains(where: { $0.ssid == hotspotName }) {
+            let designated = WiFiNetwork(
+                identity: WiFiNetworkIdentity(ssid: hotspotName, security: .unknown),
+                candidates: [],
+                connectedBSSID: nil,
+                isKnown: true,
+                isPersonalHotspot: true
+            )
+            personalHotspot.append(designated)
+        }
         let personalHotspotIDs = Set(personalHotspot.map(\.id))
-        let remaining = networks.filter { !personalHotspotIDs.contains($0.id) }
+        let designatedNames = Set([hotspotName].compactMap { $0 })
+        // A scan may also surface the hotspot under a different security
+        // identity; never list the same name twice.
+        let remaining = networks.filter {
+            !personalHotspotIDs.contains($0.id) && !designatedNames.contains($0.ssid)
+        }
         return WiFiNetworkGroups(
             personalHotspot: personalHotspot,
             known: remaining.filter { $0.isKnown || $0.isConnected },
@@ -169,13 +196,15 @@ enum WiFiNetworkPresentation {
     }
 
     static func trailingSymbol(for network: WiFiNetwork, wifiState: WiFiState) -> String? {
-        wifiState == .hotspot && network.isConnected ? "personalhotspot" : nil
+        (wifiState == .hotspot && network.isConnected) || network.isPersonalHotspot
+            ? "personalhotspot" : nil
     }
 
-    /// Status Trio never joins a network itself, so every row other than the
-    /// current connection hands the job to the system Wi-Fi pane.
+    /// Ordinary networks still hand off to the system Wi-Fi pane. The designated
+    /// personal hotspot row asks Status Trio to request the join itself.
     static func action(for network: WiFiNetwork) -> WiFiNetworkRowAction {
-        network.isConnected ? .none : .openSettings
+        if network.isConnected { return .none }
+        return network.isPersonalHotspot ? .joinHotspot : .openSettings
     }
 
     /// The details row names the action it performs, so its caption and its

@@ -352,7 +352,8 @@
 "wifi.action.requestNameAccess" = "允许定位以显示 Wi-Fi 网络";
 "wifi.action.openLocationSettings" = "去设置中允许定位";
 "wifi.action.openSettings" = "打开 Wi-Fi 设置";
-"wifi.action.switchingHint" = "选择网络会在系统设置中打开 Wi-Fi 面板。";
+"wifi.action.joinHotspot" = "连接个人热点";
+"wifi.action.switchingHint" = "选择普通网络会在系统设置中打开 Wi-Fi 面板；选择个人热点会尝试直接连接，若 macOS 未完成连接则自动打开系统设置。";
 "wifi.accessibility.withSSID" = "Wi-Fi %@，%@";
 "ethernet.accessibility.connected" = "以太网已连接";
 "ethernet.title" = "以太网";

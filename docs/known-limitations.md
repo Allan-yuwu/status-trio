@@ -29,8 +29,12 @@ macOS requests that it turn on. When no preferred Wi-Fi is visible on wake,
 Status Trio records a handoff in the `WakeWiFi` log category and stops
 scanning instead of retrying until the wake window expires. Once macOS joins
 the phone hotspot, the app checks for preferred Wi-Fi about every 45 seconds
-and switches back. Select the hotspot in Settings › Network only so the app
-can recognise that return path.
+and switches back. Select the hotspot in Settings › Network so the app can
+recognise that return path and offer it in the popover's Personal Hotspot
+section. Tapping that row asks `networksetup` to join it and verifies the
+association for a few seconds; if macOS does not wake the hotspot, the row
+falls back to opening the system Wi-Fi settings. Status Trio cannot trigger
+Instant Hotspot's Bluetooth discovery itself — there is no public API for it.
 
 ### Leftover items from older versions
 

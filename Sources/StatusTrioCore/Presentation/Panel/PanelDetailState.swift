@@ -45,6 +45,9 @@ struct PanelWiFiNetworkRow: Equatable, Sendable {
     let selected: Bool
     let accessibilityLabel: String
     let opensSettings: Bool
+    /// The designated personal hotspot row requests a join instead of opening
+    /// the system Wi-Fi pane.
+    var joinsHotspot: Bool = false
 }
 
 struct WiFiPanelState: Equatable, Sendable {

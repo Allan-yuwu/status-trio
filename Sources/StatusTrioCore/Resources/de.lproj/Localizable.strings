@@ -352,6 +352,7 @@
 "wifi.action.requestNameAccess" = "Standort erlauben, um Wi‑Fi-Netzwerke anzuzeigen";
 "wifi.action.openLocationSettings" = "Standort in Einstellungen erlauben";
 "wifi.action.openSettings" = "Wi‑Fi-Einstellungen öffnen";
+"wifi.action.joinHotspot" = "Connect to personal hotspot";
 "wifi.action.switchingHint" = "Die Auswahl eines Netzwerks öffnet den Wi‑Fi-Bereich der Systemeinstellungen.";
 "wifi.accessibility.withSSID" = "Wi‑Fi %@, %@";
 "ethernet.accessibility.connected" = "Ethernet verbunden";

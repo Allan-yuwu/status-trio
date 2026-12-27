@@ -284,9 +284,12 @@ enum PanelDetailMapper {
         networks: [WiFiNetwork],
         details: WiFiConnectionDetails,
         listState: WiFiListState,
-        localization: Localization
+        localization: Localization,
+        hotspotName: String? = nil
     ) -> WiFiPanelState {
-        let groups = WiFiNetworkPresentation.grouped(networks, wifiState: status.state)
+        let groups = WiFiNetworkPresentation.grouped(
+            networks, wifiState: status.state, hotspotName: hotspotName
+        )
         let personalHotspotRows = groups.personalHotspot.map {
             wifiRow($0, wifiState: status.state, localization: localization)
         }
@@ -391,7 +394,15 @@ enum PanelDetailMapper {
         let description = connected
             ? localization.string(.wifiConnected)
             : localization.string(.wifiNotConnected)
-        let actionText = action == .openSettings ? ", \(localization.string(.wifiActionOpenSettings))" : ""
+        let actionText: String
+        switch action {
+        case .openSettings:
+            actionText = ", \(localization.string(.wifiActionOpenSettings))"
+        case .joinHotspot:
+            actionText = ", \(localization.string(.wifiActionJoinHotspot))"
+        case .none:
+            actionText = ""
+        }
         let bars = network.rssi.map { StatusMappings.wifiBars(rssi: $0) }
         let signal: IconSymbolSource
         if let bars, bars > 0 {
@@ -407,7 +418,8 @@ enum PanelDetailMapper {
             securityMarker: network.security.requiresPassword ? "lock.fill" : nil,
             selected: connected,
             accessibilityLabel: "\(name), \(description)\(actionText)",
-            opensSettings: action == .openSettings
+            opensSettings: action == .openSettings,
+            joinsHotspot: action == .joinHotspot
         )
     }
 

@@ -42,6 +42,8 @@ struct StatusPopoverView: View {
     var contentMeasurementID: UUID? = nil
     var host: Host = .primary
 
+    @State private var joiningHotspot: String?
+
     /// Fill colour of the panel's level sliders, from General settings (#359).
     /// `.automatic` follows the label colour (white on a dark panel, black on a
     /// light one) instead of pinning a fixed value.
@@ -144,6 +146,20 @@ struct StatusPopoverView: View {
                         for: panel.store.popupSnapshot.wifi.state,
                         confirmsPowerOff: panel.settings.confirmsWiFiPowerOff
                     ),
+                    onJoinHotspot: { name in
+                        guard joiningHotspot == nil else { return }
+                        joiningHotspot = name
+                        Task { @MainActor in
+                            let joined = await WiFiHotspotJoiner.join(name: name)
+                            joiningHotspot = nil
+                            if joined {
+                                panel.actions.refreshWiFi()
+                            } else {
+                                openWiFiSettings()
+                            }
+                        }
+                    },
+                    joiningHotspotName: joiningHotspot,
                     onRefresh: { panel.actions.refreshWiFi() },
                     onOpenSharingSettings: openSharingSettings,
                     onCopyValue: { copyValue($0) },

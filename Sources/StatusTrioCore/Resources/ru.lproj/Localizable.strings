@@ -352,6 +352,7 @@
 "wifi.action.requestNameAccess" = "Разрешить геолокацию для показа сетей Wi‑Fi";
 "wifi.action.openLocationSettings" = "Разрешить геолокацию в Настройках";
 "wifi.action.openSettings" = "Открыть настройки Wi‑Fi";
+"wifi.action.joinHotspot" = "Connect to personal hotspot";
 "wifi.action.switchingHint" = "Выбор сети открывает панель Wi-Fi в «Системных настройках».";
 "wifi.accessibility.withSSID" = "Wi‑Fi %@, %@";
 "ethernet.accessibility.connected" = "Ethernet подключён";

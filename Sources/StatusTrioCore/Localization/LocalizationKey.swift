@@ -1266,6 +1266,7 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
     case wifiActionRequestNameAccess = "wifi.action.requestNameAccess"
     case wifiActionOpenLocationSettings = "wifi.action.openLocationSettings"
     case wifiActionOpenSettings = "wifi.action.openSettings"
+    case wifiActionJoinHotspot = "wifi.action.joinHotspot"
     case wifiActionSwitchingHint = "wifi.action.switchingHint"
     case wifiAccessibilityWithSSID = "wifi.accessibility.withSSID"
     case commonBack = "common.back"

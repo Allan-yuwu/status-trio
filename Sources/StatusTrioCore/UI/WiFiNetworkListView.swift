@@ -14,6 +14,11 @@ struct WiFiNetworkListView: View {
     /// detail page and the summary row behave the same. Defaults to false for
     /// previews and fixtures that do not exercise the confirmation.
     var wifiPowerRequiresConfirmation: Bool = false
+    /// The designated personal hotspot row requests a join; other rows hand
+    /// off to the system Wi-Fi pane.
+    var onJoinHotspot: (String) -> Void = { _ in }
+    /// Non-nil while a join request is in flight, so the row shows progress.
+    var joiningHotspotName: String? = nil
     let onRefresh: () -> Void
     let onOpenSharingSettings: () -> Void
     let onCopyValue: (String) -> Void
@@ -220,7 +225,11 @@ struct WiFiNetworkListView: View {
 
     private func networkRow(_ row: PanelWiFiNetworkRow) -> some View {
         Button {
-            if row.opensSettings { onOpenWiFiSettings() }
+            if row.joinsHotspot {
+                onJoinHotspot(row.name)
+            } else if row.opensSettings {
+                onOpenWiFiSettings()
+            }
         } label: {
             HStack(alignment: .center, spacing: 10) {
                 if row.selected {
@@ -247,7 +256,11 @@ struct WiFiNetworkListView: View {
                         .frame(width: 16, height: 16, alignment: .center)
                         .accessibilityHidden(true)
                 }
-                if let systemImage = row.signalSystemImage {
+                if row.joinsHotspot && joiningHotspotName == row.name {
+                    ProgressView().controlSize(.small)
+                        .frame(width: 16, height: 16, alignment: .center)
+                        .accessibilityHidden(true)
+                } else if let systemImage = row.signalSystemImage {
                     Image(systemName: systemImage)
                         .foregroundStyle(.secondary)
                         .frame(width: 16, height: 16, alignment: .center)
@@ -262,9 +275,9 @@ struct WiFiNetworkListView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(!row.opensSettings)
+        .disabled((!row.opensSettings && !row.joinsHotspot) || joiningHotspotName != nil)
         .overlay(alignment: .leading) {
-            if row.selected && !row.opensSettings {
+            if row.selected && !row.opensSettings && !row.joinsHotspot {
                 // A disabled button dims its whole label, but connection state
                 // is not a control — draw the marker again outside that dimming.
                 // Keep this frame and leading alignment in sync with the marker

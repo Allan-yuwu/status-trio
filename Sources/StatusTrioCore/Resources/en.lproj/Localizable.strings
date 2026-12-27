@@ -352,7 +352,8 @@
 "wifi.action.requestNameAccess" = "Allow location to show Wi-Fi networks";
 "wifi.action.openLocationSettings" = "Allow location in Settings";
 "wifi.action.openSettings" = "Open Wi-Fi Settings";
-"wifi.action.switchingHint" = "Choosing a network opens the Wi-Fi pane in System Settings.";
+"wifi.action.joinHotspot" = "Connect to personal hotspot";
+"wifi.action.switchingHint" = "Choosing a network opens the Wi-Fi pane in System Settings. Choosing the personal hotspot requests a direct join and falls back to System Settings if macOS does not complete it.";
 "wifi.accessibility.withSSID" = "Wi-Fi %@, %@";
 "ethernet.accessibility.connected" = "Ethernet connected";
 "ethernet.title" = "Ethernet";

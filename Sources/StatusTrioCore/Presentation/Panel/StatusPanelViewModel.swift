@@ -115,6 +115,9 @@ final class StatusPanelViewModel: ObservableObject {
     @Published private(set) var batteryDetails: PanelDetailState
     @Published private(set) var wifiDetails: WiFiPanelState
     @Published private(set) var wiredDetails: PanelDetailState
+    /// Resolved display name of the designated personal hotspot. The setting
+    /// stores only a fingerprint, so this is looked up when the Wi-Fi page opens.
+    private var hotspotName: String?
     @Published private(set) var chargeToFullNowPresentation: ChargeToFullNowPresentation = .hidden
     /// The battery summary card keeps honoring the Settings toggle: the row only
     /// appears there when the user has enabled it. The battery details page uses
@@ -377,7 +380,8 @@ final class StatusPanelViewModel: ObservableObject {
             networks: store.wifiNetworks.networks,
             details: store.wifiNetworks.details,
             listState: store.wifiNetworks.state,
-            localization: localization
+            localization: localization,
+            hotspotName: hotspotName
         )
         wiredDetails = PanelDetailMapper.wired(details: store.primaryLink.details, localization: localization)
         effectivePanelBackgroundStyle = PanelBackgroundStyle.renderStyle(
@@ -776,6 +780,19 @@ final class StatusPanelViewModel: ObservableObject {
         guard transition(to: .wifi) else { return }
         actions.wifiDetailsOpened()
         refreshWiFiDetails()
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let id = self.settings.wakeWiFiSelection.hotspot
+            guard let id else {
+                self.hotspotName = nil
+                self.refreshWiFiDetails()
+                return
+            }
+            let names = await MacWakeWiFiRadio().knownNames()
+            guard !Task.isCancelled else { return }
+            self.hotspotName = names.first { WakeWiFiSelection.id(for: $0) == id }
+            self.refreshWiFiDetails()
+        }
     }
 
     func showWiredPage() {
@@ -1586,7 +1603,8 @@ final class StatusPanelViewModel: ObservableObject {
             networks: store.wifiNetworks.networks,
             details: store.wifiNetworks.details,
             listState: store.wifiNetworks.state,
-            localization: localization
+            localization: localization,
+            hotspotName: hotspotName
         )
         if wifiDetails != state { wifiDetails = state }
     }

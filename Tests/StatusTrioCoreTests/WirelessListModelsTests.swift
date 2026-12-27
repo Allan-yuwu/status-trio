@@ -171,6 +171,55 @@ final class WirelessListModelsTests: XCTestCase {
         XCTAssertEqual(WiFiNetworkPresentation.action(for: connected), .none)
     }
 
+    func testDesignatedHotspotIsOfferedEvenWhenNotBroadcasting() {
+        let grouped = WiFiNetworkPresentation.grouped(
+            [], wifiState: .notAssociated, hotspotName: "Allan的 iPhone"
+        )
+
+        XCTAssertEqual(grouped.personalHotspot.map(\.ssid), ["Allan的 iPhone"])
+        let designated = try! XCTUnwrap(grouped.personalHotspot.first)
+        XCTAssertTrue(designated.isPersonalHotspot)
+        XCTAssertFalse(designated.isConnected)
+        XCTAssertEqual(WiFiNetworkPresentation.action(for: designated), .joinHotspot)
+        XCTAssertEqual(
+            WiFiNetworkPresentation.trailingSymbol(for: designated, wifiState: .notAssociated),
+            "personalhotspot"
+        )
+    }
+
+    func testDesignatedHotspotIsNeverListedTwice() {
+        let networks = WiFiNetwork.merge(
+            [
+                WiFiNetworkCandidate(ssid: "Allan的 iPhone", bssid: "01", rssi: -45, channel: 149, security: .wpa2Personal),
+                WiFiNetworkCandidate(ssid: "Cafe", bssid: "02", rssi: -60, channel: 6, security: .open)
+            ],
+            connectedBSSID: nil,
+            knownSSIDs: ["Allan的 iPhone"]
+        )
+        let grouped = WiFiNetworkPresentation.grouped(
+            networks, wifiState: .notAssociated, hotspotName: "Allan的 iPhone"
+        )
+
+        XCTAssertEqual(grouped.personalHotspot.count, 1)
+        XCTAssertTrue(grouped.known.isEmpty)
+        XCTAssertEqual(grouped.other.map(\.ssid), ["Cafe"])
+    }
+
+    func testConnectedHotspotWinsOverDesignatedPlaceholder() {
+        let networks = WiFiNetwork.merge(
+            [WiFiNetworkCandidate(ssid: "Allan的 iPhone", bssid: "phone-ap", rssi: -43, channel: 149, security: .wpa2Personal)],
+            connectedBSSID: "phone-ap"
+        )
+        let grouped = WiFiNetworkPresentation.grouped(
+            networks, wifiState: .hotspot, hotspotName: "Allan的 iPhone"
+        )
+
+        XCTAssertEqual(grouped.personalHotspot.count, 1)
+        XCTAssertTrue(grouped.personalHotspot[0].isConnected)
+        XCTAssertFalse(grouped.personalHotspot[0].isPersonalHotspot)
+        XCTAssertEqual(WiFiNetworkPresentation.action(for: grouped.personalHotspot[0]), .none)
+    }
+
     func testDetailsToggleStatesTheActionItPerforms() {
         XCTAssertEqual(
             WiFiNetworkPresentation.detailsToggleTitleKey(isExpanded: false),

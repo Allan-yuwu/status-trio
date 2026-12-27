@@ -352,7 +352,8 @@
 "wifi.action.requestNameAccess" = "允許定位以顯示 Wi-Fi 網路";
 "wifi.action.openLocationSettings" = "前往設定允許定位";
 "wifi.action.openSettings" = "打開 Wi-Fi 設定";
-"wifi.action.switchingHint" = "選擇網路會在系統設定中打開 Wi-Fi 面板。";
+"wifi.action.joinHotspot" = "連接個人熱點";
+"wifi.action.switchingHint" = "選擇一般網路會在系統設定中打開 Wi-Fi 面板；選擇個人熱點會嘗試直接連線，若 macOS 未完成連線則自動打開系統設定。";
 "wifi.accessibility.withSSID" = "Wi-Fi %@，%@";
 "ethernet.accessibility.connected" = "乙太網路已連接";
 "ethernet.title" = "乙太網路";
