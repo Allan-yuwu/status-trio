@@ -1459,3 +1459,4 @@
 "settings.wakeWiFi.add" = "保存済みネットワークを追加";
 "settings.wakeWiFi.empty" = "保存済みネットワークがありません。macOS で一度接続してから更新してください。";
 "settings.wakeWiFi.hotspot" = "予備のテザリング";
+"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";

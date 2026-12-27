@@ -1454,8 +1454,9 @@
 
 "settings.wakeWiFi.title" = "自动连接网络";
 "settings.wakeWiFi.enabled" = "唤醒时自动连接";
-"settings.wakeWiFi.description" = "按顺序尝试 Wi-Fi，最后尝试手机热点。使用热点时，发现可连接的首选 Wi-Fi 就自动切换。";
+"settings.wakeWiFi.description" = "唤醒时按顺序尝试 Wi-Fi；都不可用时交给 macOS「自动加入热点」。使用热点时，发现可连接的首选 Wi-Fi 就自动切换。";
 "settings.wakeWiFi.priority" = "Wi-Fi 优先级（拖动排序）";
 "settings.wakeWiFi.add" = "添加已知网络";
 "settings.wakeWiFi.empty" = "未找到已知网络。在系统中先连接一次，再点刷新。";
 "settings.wakeWiFi.hotspot" = "备用手机热点";
+"settings.wakeWiFi.handoffNote" = "手机热点由 macOS「自动加入热点」连接，Status Trio 只负责回到首选 Wi-Fi。";

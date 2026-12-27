@@ -3,6 +3,7 @@ import Testing
 
 private actor FakeWakeRadio: WakeWiFiRadio {
     var current: String?
+    var identity: WakeWiFiIdentity
     var visible: [String: String]
     var reject: Set<String>
     var moveDuringScan: String?
@@ -12,17 +13,19 @@ private actor FakeWakeRadio: WakeWiFiRadio {
     private(set) var joins: [String] = []
 
     init(current: String? = nil, visible: [String], reject: Set<String> = [],
-         moveDuringScan: String? = nil, hasInterface: Bool = true, dropOnRejection: Bool = false) {
+         moveDuringScan: String? = nil, hasInterface: Bool = true,
+         identity: WakeWiFiIdentity = .associated, dropOnRejection: Bool = false) {
         self.current = current
-        self.visible = Dictionary(uniqueKeysWithValues: visible.map { ($0, $0) })
+        self.visible = Dictionary(uniqueKeysWithValues: visible.map { (WakeWiFiSelection.id(for: $0), $0) })
         self.reject = reject
         self.moveDuringScan = moveDuringScan
         self.hasInterface = hasInterface
+        self.identity = identity
         self.dropOnRejection = dropOnRejection
     }
 
     func link() -> WakeWiFiLink? {
-        hasInterface ? WakeWiFiLink(interface: "en1", networkID: current) : nil
+        hasInterface ? WakeWiFiLink(interface: "en1", ssid: current, identity: identity) : nil
     }
 
     func available(on interface: String) -> [String: String] {
@@ -42,7 +45,12 @@ private actor FakeWakeRadio: WakeWiFiRadio {
 }
 
 struct WakeWiFiTests {
-    private let rule = WakeWiFiSelection(preferred: ["Office", "Home"], hotspot: "Phone")
+    private let office = WakeWiFiSelection.id(for: "Office")
+    private let home = WakeWiFiSelection.id(for: "Home")
+    private let phone = WakeWiFiSelection.id(for: "Phone")
+    private var rule: WakeWiFiSelection {
+        WakeWiFiSelection(preferred: [office, home], hotspot: phone)
+    }
 
     @Test func wakePrefersCompanyRegardlessOfScanOrder() async throws {
         let radio = FakeWakeRadio(visible: ["Phone", "Home", "Office"])
@@ -58,11 +66,17 @@ struct WakeWiFiTests {
         #expect(await radio.joins == ["Office", "Home"])
     }
 
-    @Test func wakeUsesOnlyVisibleSelectedHotspotAsFallback() async throws {
+    @Test func noPreferredVisibleHandsOffToMacOS() async throws {
         let radio = FakeWakeRadio(visible: ["Cafe", "Phone"])
         let result = try await WakeWiFiAttempt(radio: radio, settle: {}).run(selection: rule, onWake: true)
-        #expect(result == .onHotspot)
-        #expect(await radio.joins == ["Phone"])
+        #expect(result == .handoff)
+        #expect(await radio.joins.isEmpty)
+    }
+
+    @Test func hotspotIsNeverAJoinTarget() {
+        #expect(rule.joinTargets == [office, home])
+        #expect(!rule.targets(current: nil, onWake: true).contains(phone))
+        #expect(!rule.targets(current: "Phone", onWake: false).contains(phone))
     }
 
     @Test(arguments: ["Office", "Home"])
@@ -73,20 +87,21 @@ struct WakeWiFiTests {
         #expect(await radio.joins == [name])
     }
 
-    @Test func failedHotspotUpgradeCanFallThroughAfterDisconnection() async throws {
+    @Test func failedUpgradeRetriesWhenLinkDrops() async throws {
         let radio = FakeWakeRadio(current: "Phone", visible: ["Office", "Home", "Phone"],
-                                  reject: ["Office"], dropOnRejection: true)
+                                 reject: ["Office"], dropOnRejection: true)
         let result = try await WakeWiFiAttempt(radio: radio, settle: {}).run(selection: rule, onWake: false)
-        #expect(result == .settled)
-        #expect(await radio.joins == ["Office", "Home"])
+        #expect(result == .retry)
+        #expect(await radio.joins == ["Office"])
     }
 
-    @Test func restoresDroppedHotspotWhenBothPreferredNetworksReject() async throws {
+    @Test func rejectedPreferredNetworksNeverJoinTheHotspot() async throws {
         let radio = FakeWakeRadio(current: "Phone", visible: ["Office", "Home", "Phone"],
-                                  reject: ["Office", "Home"], dropOnRejection: true)
+                                 reject: ["Office", "Home"], dropOnRejection: true)
         let result = try await WakeWiFiAttempt(radio: radio, settle: {}).run(selection: rule, onWake: false)
-        #expect(result == .onHotspot)
-        #expect(await radio.joins == ["Office", "Home", "Phone"])
+        #expect(result == .retry)
+        let joins = await radio.joins
+        #expect(!joins.contains("Phone"))
     }
 
     @Test func homeIsNotInterruptedAfterWake() async throws {
@@ -125,6 +140,15 @@ struct WakeWiFiTests {
         #expect(await radio.joins.isEmpty)
     }
 
+    @Test(arguments: [WakeWiFiIdentity.unknown, .offline])
+    func unresolvedIdentityRetriesWithoutScanning(identity: WakeWiFiIdentity) async throws {
+        let radio = FakeWakeRadio(visible: ["Office"], identity: identity)
+        let result = try await WakeWiFiAttempt(radio: radio, settle: {}).run(selection: rule, onWake: true)
+        #expect(result == .retry)
+        #expect(await radio.scans == 0)
+        #expect(await radio.joins.isEmpty)
+    }
+
     @Test func cancellationStopsFallbacks() async {
         let radio = FakeWakeRadio(visible: ["Office", "Home", "Phone"], reject: ["Office"])
         let attempt = WakeWiFiAttempt(radio: radio, settle: { throw CancellationError() })
@@ -134,12 +158,12 @@ struct WakeWiFiTests {
 
     @Test func selectionCanBeReorderedWithoutDuplicatingHotspot() {
         var selection = rule
-        selection.move("Home", to: "Office")
-        selection.add("Home")
-        #expect(selection.order == ["Home", "Office", "Phone"])
-        selection.setHotspot("Home")
-        #expect(selection.order == ["Office", "Home"])
+        selection.move(home, to: office)
+        selection.add(home)
+        #expect(selection.order == [home, office, phone])
+        selection.setHotspot(home)
+        #expect(selection.order == [office, home])
         selection.setHotspot(nil)
-        #expect(selection.order == ["Office"])
+        #expect(selection.order == [office])
     }
 }

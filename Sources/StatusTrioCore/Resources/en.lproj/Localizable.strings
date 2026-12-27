@@ -1453,8 +1453,9 @@
 
 "settings.wakeWiFi.title" = "Automatic Wi-Fi";
 "settings.wakeWiFi.enabled" = "Connect on wake";
-"settings.wakeWiFi.description" = "Try Wi-Fi networks in order, then the hotspot. While using the hotspot, switch back when a preferred Wi-Fi is available.";
+"settings.wakeWiFi.description" = "Try Wi-Fi networks in order on wake. When none is available, macOS Auto-Join Hotspot takes over. While using the hotspot, switch back when a preferred Wi-Fi is available.";
 "settings.wakeWiFi.priority" = "Wi-Fi priority (drag to reorder)";
 "settings.wakeWiFi.add" = "Add a saved network";
 "settings.wakeWiFi.empty" = "No saved networks found. Connect once in macOS, then refresh.";
 "settings.wakeWiFi.hotspot" = "Fallback phone hotspot";
+"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";

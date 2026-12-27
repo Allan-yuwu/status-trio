@@ -1459,3 +1459,4 @@
 "settings.wakeWiFi.add" = "Gespeichertes WLAN hinzufügen";
 "settings.wakeWiFi.empty" = "Keine gespeicherten WLANs. In macOS verbinden und dann aktualisieren.";
 "settings.wakeWiFi.hotspot" = "Ersatz-Hotspot";
+"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";

@@ -1459,3 +1459,4 @@
 "settings.wakeWiFi.add" = "Adicionar rede salva";
 "settings.wakeWiFi.empty" = "Nenhuma rede salva. Conecte-se pelo macOS e atualize.";
 "settings.wakeWiFi.hotspot" = "Acesso pessoal de reserva";
+"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";

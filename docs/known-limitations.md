@@ -20,9 +20,17 @@ Network names are resolved locally and only selection fingerprints are saved.
 
 Automatic joins use the system networksetup utility without supplying a
 password and check the actual associated SSID. Networks requiring interactive
-authentication may need a manual connection. A sleeping iPhone advertised only
-through Instant Hotspot is not a scannable Wi-Fi network. macOS handles waking
-that hotspot. To select it, connect it in macOS and refresh this settings page.
+authentication may need a manual connection.
+
+The phone hotspot is not a join target for Status Trio. macOS Auto-Join Hotspot
+owns that connection: an iPhone advertised only through Instant Hotspot is
+discovered over Bluetooth Low Energy and is not a scannable Wi-Fi network until
+macOS requests that it turn on. When no preferred Wi-Fi is visible on wake,
+Status Trio records a handoff in the `WakeWiFi` log category and stops
+scanning instead of retrying until the wake window expires. Once macOS joins
+the phone hotspot, the app checks for preferred Wi-Fi about every 45 seconds
+and switches back. Select the hotspot in Settings › Network only so the app
+can recognise that return path.
 
 ### Leftover items from older versions
 

@@ -1459,3 +1459,4 @@
 "settings.wakeWiFi.add" = "Добавить сохранённую сеть";
 "settings.wakeWiFi.empty" = "Нет сохранённых сетей. Подключитесь в macOS и обновите список.";
 "settings.wakeWiFi.hotspot" = "Резервная точка доступа";
+"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";

@@ -1454,8 +1454,9 @@
 
 "settings.wakeWiFi.title" = "自動連接網路";
 "settings.wakeWiFi.enabled" = "喚醒時自動連接";
-"settings.wakeWiFi.description" = "依序嘗試 Wi-Fi，最後嘗試手機熱點。使用熱點時，若有可用的偏好 Wi-Fi 就自動切換。";
+"settings.wakeWiFi.description" = "喚醒時依序嘗試 Wi-Fi；都不可用時交給 macOS「自動加入熱點」。使用熱點時，發現可連接的偏好 Wi-Fi 就自動切換。";
 "settings.wakeWiFi.priority" = "Wi-Fi 優先順序（拖移排序）";
 "settings.wakeWiFi.add" = "加入已知網路";
 "settings.wakeWiFi.empty" = "找不到已知網路。請先在系統中連接一次，再重新整理。";
 "settings.wakeWiFi.hotspot" = "備用手機熱點";
+"settings.wakeWiFi.handoffNote" = "手機熱點由 macOS「自動加入熱點」連接，Status Trio 只負責回到偏好 Wi-Fi。";

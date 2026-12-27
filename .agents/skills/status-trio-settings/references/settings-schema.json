@@ -3154,10 +3154,6 @@
       },
       "category" : "network",
       "defaultValue" : false,
-      "effectiveWhen" : {
-        "capability" : "permission.location",
-        "type" : "capability"
-      },
       "id" : "network.wakeWiFi.enabled",
       "performanceImpact" : {
         "activation" : "onDemand",

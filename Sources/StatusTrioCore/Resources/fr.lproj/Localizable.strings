@@ -1454,8 +1454,9 @@
 
 "settings.wakeWiFi.title" = "Wi-Fi automatique";
 "settings.wakeWiFi.enabled" = "Connexion au réveil";
-"settings.wakeWiFi.description" = "Essaie les réseaux Wi-Fi dans l’ordre, puis le partage de connexion. Revient au Wi-Fi préféré dès que possible.";
+"settings.wakeWiFi.description" = "Essaye les réseaux Wi-Fi dans l’ordre, puis le partage de connexion. Revient au Wi-Fi préféré dès que possible.";
 "settings.wakeWiFi.priority" = "Priorité Wi-Fi (faire glisser pour trier)";
 "settings.wakeWiFi.add" = "Ajouter un réseau enregistré";
 "settings.wakeWiFi.empty" = "Aucun réseau enregistré. Connectez-vous dans macOS, puis actualisez.";
 "settings.wakeWiFi.hotspot" = "Partage de connexion de secours";
+"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";

@@ -1,3 +1,4 @@
+// Wake Wi-Fi consent and network identities are local to this Mac and excluded from transfer.
 import Foundation
 
 /// The portable part of SettingsStore, deliberately independent of its defaults
@@ -7,7 +8,6 @@ import Foundation
 /// state, migration inputs and device identities are not portable. Language
 /// belongs to Localization and is handled by the transfer document/session.
 @MainActor
-// Wake Wi-Fi consent and network identities are local to this Mac and excluded from transfer.
 enum SettingsPreferenceCatalog {
     private typealias Value = SettingsTransferValue
 

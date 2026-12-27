@@ -72,6 +72,9 @@ struct WakeWiFiSettingsGroup: View {
                             Text(verbatim: name).tag(WakeWiFiSelection.id(for: name))
                         }
                     }
+                    Text(localization.string(.wakeWiFiHandoffNote))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }.padding(12)
             }
         }

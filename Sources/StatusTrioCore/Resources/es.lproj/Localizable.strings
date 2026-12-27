@@ -1459,3 +1459,4 @@
 "settings.wakeWiFi.add" = "Añadir una red guardada";
 "settings.wakeWiFi.empty" = "No hay redes guardadas. Conéctate en macOS y actualiza la lista.";
 "settings.wakeWiFi.hotspot" = "Punto de acceso móvil de reserva";
+"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";

@@ -1459,3 +1459,4 @@
 "settings.wakeWiFi.add" = "إضافة شبكة محفوظة";
 "settings.wakeWiFi.empty" = "لا توجد شبكات محفوظة. اتصل أولاً من macOS ثم حدّث القائمة.";
 "settings.wakeWiFi.hotspot" = "نقطة اتصال الهاتف الاحتياطية";
+"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";

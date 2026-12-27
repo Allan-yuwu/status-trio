@@ -12,32 +12,31 @@ final class WakeWiFiCoordinator {
     private var selection = WakeWiFiSelection()
     private var access: WiFiNameAccess = .notDetermined
     private var state: WiFiState = .unavailable
-    private var currentID: String?
+    private var current: String?
     private let attempt = WakeWiFiAttempt(radio: MacWakeWiFiRadio())
+    private static let wakeWindow: Duration = .seconds(90)
 
     func start(settings: SettingsStore, store: SystemStatusStore) {
         let center = NSWorkspace.shared.notificationCenter
         center.publisher(for: NSWorkspace.willSleepNotification)
-            .sink { [weak self] _ in
-                self?.sleeping = true
-                self?.wakeDeadline = nil
-                self?.cancel()
-            }
+            .sink { [weak self] _ in self?.sleeping = true; self?.cancel() }
             .store(in: &subscriptions)
         center.publisher(for: NSWorkspace.didWakeNotification)
             .sink { [weak self] _ in
                 guard let self else { return }
                 sleeping = false
-                wakeDeadline = .now.advanced(by: .seconds(45))
+                wakeDeadline = .now.advanced(by: Self.wakeWindow)
+                WakeWiFiTrace.record("wake window=90s")
                 cancel()
                 schedule()
             }
             .store(in: &subscriptions)
         settings.$wakeWiFiEnabled.combineLatest(settings.$wakeWiFiSelection)
-            .sink { [weak self] enabled, selection in
+            .sink { [weak self, weak store] enabled, selection in
                 guard let self else { return }
                 self.enabled = enabled
                 self.selection = selection
+                store?.setWakeWiFiIdentityNeeded(enabled && selection.hotspot != nil && !selection.preferred.isEmpty)
                 cancel()
                 schedule()
             }
@@ -48,17 +47,10 @@ final class WakeWiFiCoordinator {
                 guard let self else { return }
                 state = wifi.state
                 access = wifi.nameAccess
-                currentID = wifi.ssid.map { WakeWiFiSelection.id(for: $0) }
+                current = wifi.ssid
                 if !eligible { cancel() }
                 schedule()
             }
-            .store(in: &subscriptions)
-        settings.$wakeWiFiEnabled.combineLatest(settings.$wakeWiFiSelection, store.$snapshot.map(\.wifi.nameAccess))
-            .map { enabled, selection, access in
-                enabled && access == .authorized && selection.hotspot != nil && !selection.preferred.isEmpty
-            }
-            .removeDuplicates()
-            .sink { [weak store] needed in store?.setWakeWiFiIdentityNeeded(needed) }
             .store(in: &subscriptions)
     }
 
@@ -68,12 +60,10 @@ final class WakeWiFiCoordinator {
     }
 
     private var inWakeWindow: Bool { wakeDeadline.map { .now < $0 } ?? false }
-    private var monitoringHotspot: Bool {
-        currentID != nil && selection.hotspot == currentID && !selection.preferred.isEmpty
-    }
 
     private func schedule() {
-        guard eligible, task == nil, inWakeWindow || monitoringHotspot else { return }
+        let onHotspot = current.map { WakeWiFiSelection.id(for: $0) == selection.hotspot } ?? false
+        guard eligible, task == nil, inWakeWindow || (onHotspot && !selection.preferred.isEmpty) else { return }
         let token = generation
         task = Task { [weak self] in
             guard let self else { return }
@@ -88,19 +78,25 @@ final class WakeWiFiCoordinator {
                         wakeDeadline = nil
                         return
                     case .retry:
-                        if inWakeWindow {
-                            try await Task.sleep(for: .seconds(4))
-                        } else if monitoringHotspot {
-                            try await Task.sleep(for: .seconds(45))
-                        } else {
-                            return
-                        }
+                        guard inWakeWindow else { return }
+                        try await Task.sleep(for: .seconds(4))
                     case .onHotspot:
                         wakeDeadline = nil
                         try await Task.sleep(for: .seconds(45))
+                    case .handoff:
+                        // macOS Auto-Join Hotspot owns the fallback connection.
+                        // Keep the snapshot subscription alive so the existing
+                        // onHotspot path can switch back to preferred Wi-Fi.
+                        wakeDeadline = nil
+                        WakeWiFiTrace.record("handoff: waiting for macOS Auto-Join Hotspot")
+                        return
                     }
                 }
-            } catch { /* Sleep, opt-out, permission revocation, or edited priorities. */ }
+            } catch is CancellationError {
+                // Expected on sleep, opt-out, or a changed selection.
+            } catch {
+                WakeWiFiTrace.record("attempt failed error=\(String(describing: error))")
+            }
         }
     }
 

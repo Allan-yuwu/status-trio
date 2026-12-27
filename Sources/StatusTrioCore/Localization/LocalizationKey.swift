@@ -23,6 +23,7 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
     case wakeWiFiAdd = "settings.wakeWiFi.add"
     case wakeWiFiEmpty = "settings.wakeWiFi.empty"
     case wakeWiFiHotspot = "settings.wakeWiFi.hotspot"
+    case wakeWiFiHandoffNote = "settings.wakeWiFi.handoffNote"
     case settingsNetworkPowerControl = "settings.network.powerControl"
     case settingsNetworkPowerControlDescription = "settings.network.powerControlDescription"
     case settingsNetworkConfirmBeforePowerOff = "settings.network.confirmBeforePowerOff"
