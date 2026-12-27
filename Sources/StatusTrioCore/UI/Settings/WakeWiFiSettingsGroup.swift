@@ -7,6 +7,8 @@ struct WakeWiFiSettingsGroup: View {
     @State private var names: [String] = []
     @State private var revision = 0
     @State private var loading = false
+    @State private var hotspotPassword = ""
+    @State private var passwordSaved = false
 
     private var selection: WakeWiFiSelection { store.wakeWiFiSelection }
     private var authorized: Bool { access == .authorized }
@@ -71,6 +73,29 @@ struct WakeWiFiSettingsGroup: View {
                         ForEach(names, id: \.self) { name in
                             Text(verbatim: name).tag(WakeWiFiSelection.id(for: name))
                         }
+                    }
+                    if let hotspotName = namesByID[selection.hotspot ?? ""] {
+                        VStack(alignment: .leading, spacing: 6) {
+                            SecureField(localization.string(.wakeWiFiHotspotPassword), text: $hotspotPassword)
+                                .textFieldStyle(.roundedBorder)
+                                .task(id: hotspotName) {
+                                    hotspotPassword = WiFiHotspotPasswordStore.password(for: hotspotName) ?? ""
+                                }
+                            HStack {
+                                Button(localization.string(.wakeWiFiHotspotPasswordSave)) {
+                                    passwordSaved = WiFiHotspotPasswordStore.setPassword(hotspotPassword, for: hotspotName)
+                                }
+                                if passwordSaved {
+                                    Text(localization.string(.wakeWiFiHotspotPasswordSaved))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            Text(localization.string(.wakeWiFiHotspotPasswordNote))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .onChange(of: hotspotName) { _ in passwordSaved = false }
                     }
                     Text(localization.string(.wakeWiFiHandoffNote))
                         .font(.caption)

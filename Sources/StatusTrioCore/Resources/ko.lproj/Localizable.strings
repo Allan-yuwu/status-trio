@@ -1460,4 +1460,8 @@
 "settings.wakeWiFi.add" = "저장된 네트워크 추가";
 "settings.wakeWiFi.empty" = "저장된 네트워크가 없습니다. macOS에서 한 번 연결한 후 새로 고치세요.";
 "settings.wakeWiFi.hotspot" = "예비 휴대폰 핫스팟";
-"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";
+"settings.wakeWiFi.handoffNote" = "Store the hotspot Wi-Fi password here to join it from the Wi-Fi details panel. A sleeping Instant Hotspot still needs the system Wi-Fi menu.";
+"settings.wakeWiFi.hotspotPassword" = "Hotspot Wi-Fi password";
+"settings.wakeWiFi.hotspotPasswordSave" = "Save password";
+"settings.wakeWiFi.hotspotPasswordNote" = "Stored in your login Keychain. The system Wi-Fi menu is still needed to wake a hotspot that is not broadcasting.";
+"settings.wakeWiFi.hotspotPasswordSaved" = "Saved";

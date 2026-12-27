@@ -3,6 +3,14 @@ import XCTest
 @testable import StatusTrioCore
 
 final class WirelessListModelsTests: XCTestCase {
+    /// The Wi-Fi menu shows a friendly device name while the broadcast SSID
+    /// can differ by whitespace. Join requests must use the scanned SSID.
+    func testHotspotSSIDMatchesDisplayNameWithDifferentWhitespace() {
+        XCTAssertTrue(WiFiHotspotJoiner.matches("Allan的 iPhone", requested: "Allan 的 iPhone"))
+        XCTAssertTrue(WiFiHotspotJoiner.matches("Allan的 iPhone", requested: "Allan的 iPhone"))
+        XCTAssertFalse(WiFiHotspotJoiner.matches("Allan的 iPad", requested: "Allan 的 iPhone"))
+    }
+
     func testWiFiMergePreservesWhitespaceInSSIDIdentity() {
         let candidates = [
             WiFiNetworkCandidate(

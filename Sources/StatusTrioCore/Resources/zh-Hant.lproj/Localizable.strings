@@ -353,7 +353,7 @@
 "wifi.action.openLocationSettings" = "前往設定允許定位";
 "wifi.action.openSettings" = "打開 Wi-Fi 設定";
 "wifi.action.joinHotspot" = "連接個人熱點";
-"wifi.action.switchingHint" = "選擇一般網路會在系統設定中打開 Wi-Fi 面板；選擇個人熱點會嘗試直接連線，若 macOS 未完成連線則自動打開系統設定。";
+"wifi.action.switchingHint" = "選擇一般網路會在系統設定中打開 Wi-Fi 面板；選擇個人熱點會用已儲存的密碼連線。請先在設定中儲存熱點密碼，否則將打開系統設定。";
 "wifi.accessibility.withSSID" = "Wi-Fi %@，%@";
 "ethernet.accessibility.connected" = "乙太網路已連接";
 "ethernet.title" = "乙太網路";
@@ -1460,4 +1460,8 @@
 "settings.wakeWiFi.add" = "加入已知網路";
 "settings.wakeWiFi.empty" = "找不到已知網路。請先在系統中連接一次，再重新整理。";
 "settings.wakeWiFi.hotspot" = "備用手機熱點";
-"settings.wakeWiFi.handoffNote" = "手機熱點由 macOS「自動加入熱點」連接，Status Trio 只負責回到偏好 Wi-Fi。";
+"settings.wakeWiFi.handoffNote" = "在此填寫熱點 Wi-Fi 密碼後，可在 Wi-Fi 詳細頁面直接連線；未廣播的「自動加入熱點」仍需透過系統 Wi-Fi 選單喚醒。";
+"settings.wakeWiFi.hotspotPassword" = "熱點 Wi-Fi 密碼";
+"settings.wakeWiFi.hotspotPasswordSave" = "儲存密碼";
+"settings.wakeWiFi.hotspotPasswordNote" = "密碼儲存在登入鑰匙圈中。未廣播的「自動加入熱點」仍需透過系統 Wi-Fi 選單喚醒。";
+"settings.wakeWiFi.hotspotPasswordSaved" = "已儲存";

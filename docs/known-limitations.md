@@ -7,9 +7,10 @@ have to be answered one issue at a time.
 ## Manual switching from the Wi-Fi panel
 
 The Wi-Fi page shows the network you are on, the nearby networks macOS knows about,
-and the link details of the current connection. It does not join or switch networks:
-choosing any network other than the current one opens the Wi-Fi pane of System
-Settings, and Status Trio never reads or stores Wi-Fi passwords.
+and the link details of the current connection. Choosing any ordinary network other
+than the current one opens the Wi-Fi pane of System Settings; the only network
+Status Trio joins itself is the designated personal hotspot, using a password
+stored in the login Keychain (see below).
 
 In this fork, Settings › Network also offers an opt-in automatic connection
 rule. Add saved Wi-Fi networks in priority order and optionally pick a phone
@@ -31,10 +32,20 @@ scanning instead of retrying until the wake window expires. Once macOS joins
 the phone hotspot, the app checks for preferred Wi-Fi about every 45 seconds
 and switches back. Select the hotspot in Settings › Network so the app can
 recognise that return path and offer it in the popover's Personal Hotspot
-section. Tapping that row asks `networksetup` to join it and verifies the
-association for a few seconds; if macOS does not wake the hotspot, the row
-falls back to opening the system Wi-Fi settings. Status Trio cannot trigger
-Instant Hotspot's Bluetooth discovery itself — there is no public API for it.
+section. Tapping that row asks `networksetup` to join it with the hotspot
+Wi-Fi password and verifies the association for a few seconds; without a
+stored password, or if macOS does not wake the hotspot, the row falls back to
+opening the system Wi-Fi settings. The password is stored only in the login
+Keychain under `com.lingsmbp.StatusTrio.hotspot`, keyed by the selection
+fingerprint; it is never written to preferences or logs. `networksetup`
+reports failure in stdout while still exiting 0, so the join checks for
+`Could not find network` and `Failed to join network` before verifying.
+
+A hotspot that is not broadcasting still cannot be joined here: Instant
+Hotspot discovery uses Bluetooth Low Energy and an Apple Account-linked
+identifier, and the request to turn the hotspot on is sent only when a device is
+chosen in the system Wi-Fi menu. Status Trio cannot trigger that discovery
+itself — there is no public API for it.
 
 ### Leftover items from older versions
 
@@ -42,9 +53,11 @@ Earlier versions could join a network from the popover and, if you ticked
 **Remember password**, stored that password in the keychain under Status Trio's own
 item (`com.lingsmbp.StatusTrio.wifi-password`, keyed by security kind and SSID).
 
-Current versions neither read nor write those items. They are left in place on
-purpose, so a future version that reintroduces switching could reuse them instead of
-asking for every password again. To remove one yourself, open Keychain Access, search
+The hotspot password described above is a separate item
+(`com.lingsmbp.StatusTrio.hotspot`); the current version does not read or write
+these older `wifi-password` items. They are left in place on purpose, so a future
+version that reintroduces general switching could reuse them instead of asking
+for every password again. To remove one yourself, open Keychain Access, search
 for `com.lingsmbp.StatusTrio.wifi-password`, and delete the item.
 
 ## Internet Sharing is toggled in System Settings

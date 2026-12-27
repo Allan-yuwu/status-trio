@@ -1460,4 +1460,8 @@
 "settings.wakeWiFi.add" = "Ajouter un réseau enregistré";
 "settings.wakeWiFi.empty" = "Aucun réseau enregistré. Connectez-vous dans macOS, puis actualisez.";
 "settings.wakeWiFi.hotspot" = "Partage de connexion de secours";
-"settings.wakeWiFi.handoffNote" = "The phone hotspot is joined by macOS Auto-Join Hotspot, not by Status Trio.";
+"settings.wakeWiFi.handoffNote" = "Store the hotspot Wi-Fi password here to join it from the Wi-Fi details panel. A sleeping Instant Hotspot still needs the system Wi-Fi menu.";
+"settings.wakeWiFi.hotspotPassword" = "Hotspot Wi-Fi password";
+"settings.wakeWiFi.hotspotPasswordSave" = "Save password";
+"settings.wakeWiFi.hotspotPasswordNote" = "Stored in your login Keychain. The system Wi-Fi menu is still needed to wake a hotspot that is not broadcasting.";
+"settings.wakeWiFi.hotspotPasswordSaved" = "Saved";
